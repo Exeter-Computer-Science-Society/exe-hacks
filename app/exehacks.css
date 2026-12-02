@@ -889,7 +889,25 @@ fieldset.apply-fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .sponsors-now { margin-bottom: 2rem; }
 .sponsors-tier { margin-top: 0.9rem; }
 .sponsors-tier-label { margin: 0 0 0.5rem; }
-.sponsors-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.sponsors-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+.sponsors-grid .sponsor-logo-card { flex: 1 1 280px; max-width: min(100%, 420px); }
+.sponsor-more { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.1rem; }
+.sponsor-more p { margin: 0; color: var(--muted); }
+.sponsor-logo-plate { display: block; width: 100%; }
+/* Official white lockups sit on a near-black plate. Padding is 10.3% of the
+   plate width, which equals the height of the 694×90 ElevenLabs lockup, the
+   clearance their brand page asks for. Do not recolour the file. */
+.sponsor-logo-plate-dark {
+	background: var(--icon-screen);
+	padding: 10.3%;
+}
+.sponsor-logo-plate-dark .sponsor-logo-img {
+	display: block;
+	width: 100%;
+	height: auto;
+	padding: 0;
+	background: transparent;
+}
 .sponsor-logo-card, a.sponsor-card, a.doc-card {
 	display: flex;
 	flex-direction: column;
@@ -922,6 +940,7 @@ a.sponsor-logo-card:hover, a.sponsor-card:hover, a.doc-card:hover {
 /* The one white logo needs the opposite plate. */
 .sponsor-logo-img[src*="hackathonsUk"], .sponsor-card-img[src*="hackathonsUk"] { background: var(--icon-screen); }
 .sponsor-logo-name, .sponsor-card-name { color: var(--ink); font-size: 0.95rem; line-height: 1.25; }
+.sponsor-logo-note { color: var(--muted); font-size: 0.92rem; line-height: 1.35; text-wrap: pretty; }
 .sponsor-logo-card small, .sponsor-card-tier {
 	font-family: var(--font-sys);
 	font-size: 1rem;

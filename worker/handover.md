@@ -122,7 +122,7 @@ Scripts can also download the interest list with `GET /api/interest/export.csv` 
 
 Hacker applications stay closed unless the Worker variable `APPLICATIONS_OPEN` is exactly `true`. While it is `false`, `/apply/` explains that applications are not open and `POST /api/apply` is refused. `/apply/?preview=1` shows the form for checking and still does not save anything. The allowed dropdown values live in `app/apply/options.js`, shared by the form and the Worker. To open applications: confirm the D1 migration has been applied (a merge to `main` does that), set `APPLICATIONS_OPEN` to `true` in `wrangler.jsonc`, and deploy.
 
-Confirmed 2027 sponsor logos are a separate list in `app/sponsors.js`. It starts empty. Logos under "Past sponsors" and "Past partners" on the homepage are Hack South West history, edited in `app/components/General/Sponsor/index.jsx`.
+Confirmed 2027 sponsor logos are a separate list in `app/sponsors.js`. ElevenLabs is the first, an in-kind partner (credits for every participant, plus prizes). Logos under "Past sponsors" and "Past partners" on the homepage are Hack South West history, edited in `app/components/General/Sponsor/index.jsx`.
 
 ### Names of secrets and variables
 
