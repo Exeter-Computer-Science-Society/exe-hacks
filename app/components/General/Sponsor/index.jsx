@@ -119,7 +119,7 @@ export default function Sponsor() {
 				<span className="section-tag">Partner with us</span>
 				<h2 className="h-section">Sponsor ExeHacks.</h2>
 				<p className="lead">
-					Interested in the 6 to 7 February 2027 weekend? Send a note, or email{" "}
+					Interested in sponsoring the weekend? Dates to be announced. Send a note, or email{" "}
 					<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
 				</p>
 				<p className="mono" style={{ color: "var(--muted)", marginTop: "0.8rem" }}>

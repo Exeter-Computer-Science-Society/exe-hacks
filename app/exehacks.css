@@ -433,7 +433,7 @@ button.btn:disabled, a.btn:disabled, button.btn[disabled] {
 	font-size: 1.2rem;
 	line-height: 1;
 	color: var(--green-hi);
-	min-width: 8.5ch;
+	min-width: 5.5ch;
 	text-align: right;
 	white-space: nowrap;
 }

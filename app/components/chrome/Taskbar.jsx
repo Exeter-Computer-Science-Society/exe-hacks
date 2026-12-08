@@ -9,9 +9,6 @@ import { useDesktop } from "./Desktop"
 import { ProgramIcon } from "./ProgramIcon"
 import { WINDOW_BY_ID } from "./windows"
 
-// Days until the weekend. No start time is published yet.
-const HACK_START = Date.parse("2027-02-06T00:00:00Z")
-
 const PRIMARY = [
 	{ href: "/#about", label: "About" },
 	{ href: "/#tracks", label: "Tracks" },
@@ -59,7 +56,6 @@ function MenuLink({ item, onNavigate }) {
 export function Taskbar() {
 	const [open, setOpen] = useState(false)
 	const [clock, setClock] = useState("--:--")
-	const [days, setDays] = useState(null)
 	const barRef = useRef(null)
 	const menuId = useId()
 	const desk = useDesktop()
@@ -87,8 +83,6 @@ export function Taskbar() {
 					timeZone: "Europe/London",
 				}).format(now)
 			)
-			const left = HACK_START - now.getTime()
-			setDays(left <= 0 ? 0 : Math.ceil(left / 86400000))
 		}
 		tick()
 		const id = setInterval(tick, 1000)
@@ -104,8 +98,7 @@ export function Taskbar() {
 		return () => window.removeEventListener("keydown", onKey)
 	}, [open])
 
-	const spoken =
-		days == null ? "UK clock" : `UK time ${clock}. ${days} ${days === 1 ? "day" : "days"} until ExeHacks.`
+	const spoken = `UK time ${clock}.`
 
 	return (
 		<footer className="taskbar" ref={barRef}>
@@ -164,10 +157,7 @@ export function Taskbar() {
 					<span className="task-menu-wide">More</span>
 				</button>
 				<div className="task-time" aria-label={spoken}>
-					<span aria-hidden="true">
-						{clock}
-						{days == null ? "" : ` ${days}d`}
-					</span>
+					<span aria-hidden="true">{clock}</span>
 				</div>
 			</div>
 
