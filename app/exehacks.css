@@ -262,7 +262,7 @@ button.btn:disabled, button.btn[disabled] {
 	font-size: 0.75rem;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
-	color: var(--muted);
+	color: var(--purple-hi);
 }
 .facts dd {
 	margin: 0;
