@@ -19,10 +19,12 @@ const siteDescription =
 	"ExeHacks is the University of Exeter's yearly student hackathon, 6th – 7th March 2027 at the Innovation Centre, Exeter. Run by the Exeter Computer Science Society (EXCS). Formerly Hack South West."
 
 const ogImage = {
-	url: "/images/og/exehacks-2027.png",
+	// v=2 is the ".EXEHACKS 2027" wordmark. The query makes chats refetch the
+	// preview instead of keeping the old plain title at this same path.
+	url: "/images/og/exehacks-2027.png?v=2",
 	width: 1200,
 	height: 630,
-	alt: "ExeHacks 2027. The University of Exeter's yearly student hackathon, run by the Exeter Computer Science Society. 6th – 7th March 2027, Innovation Centre. Open to everyone. exehacks.excs.uk",
+	alt: "ExeHacks 2027. The University of Exeter's yearly student hackathon, run by the Exeter Computer Science Society. 6th – 7th March 2027, Innovation Centre, Exeter. Open to everyone. exehacks.excs.uk",
 }
 
 export const metadata = {
