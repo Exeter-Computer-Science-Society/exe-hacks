@@ -1,6 +1,5 @@
 "use client"
 
-import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useCallback, useEffect, useState } from "react"
 
@@ -22,6 +21,7 @@ import {
 } from "../../apply/options"
 import { CONTACT_EMAIL } from "../../config"
 import { ClockCountdown } from "../ClockCountdown"
+import { RegistrationButton } from "../RegistrationButton"
 
 const DIETARY = ["Vegetarian", "Vegan", "Halal", "Kosher", "Gluten-free / Coeliac", "Dairy-free", "Nut allergy"]
 
@@ -156,15 +156,12 @@ export function ApplyForm() {
 					<>
 						<ClockCountdown target={OPENS_AT} label="Applications open in" onDone={onCountdownDone} />
 						<p>
-							Hacker applications for ExeHacks 2027 aren&apos;t open yet. Register your interest and we&apos;ll email you
-							the moment they open.
+							Hacker applications for ExeHacks 2027 aren&apos;t open yet. You can register for the event on Luma now.
 						</p>
 					</>
 				)}
 				<div className="sponsor-form-actions">
-					<Link href="/interested/" className="btn btn-primary">
-						Register your interest
-					</Link>
+					<RegistrationButton />
 				</div>
 			</div>
 		)

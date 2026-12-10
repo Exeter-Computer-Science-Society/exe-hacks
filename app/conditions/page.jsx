@@ -1,5 +1,4 @@
 import { DocumentCard } from "../components/General/DocumentCard"
-import { PageWindow } from "../components/chrome/PageWindow"
 
 export default function DocumentsPage() {
 	const documents = [
@@ -18,13 +17,13 @@ export default function DocumentsPage() {
 	]
 
 	return (
-		<PageWindow title="docs.txt">
+		<div className="page">
 			<h1 className="h-section">Documents</h1>
 			<div className="doc-grid">
 				{documents.map((doc) => (
 					<DocumentCard key={doc.link} document={doc} />
 				))}
 			</div>
-		</PageWindow>
+		</div>
 	)
 }

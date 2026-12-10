@@ -1,6 +1,5 @@
 import { AdminConsole } from "../components/AdminConsole"
 import { OrganiserNav } from "../components/OrganiserNav"
-import { PageWindow } from "../components/chrome/PageWindow"
 
 export const metadata = {
 	title: "Admin: ExeHacks",
@@ -9,7 +8,7 @@ export const metadata = {
 
 export default function AdminPage() {
 	return (
-		<PageWindow title="admin.exe">
+		<div className="page">
 			<div className="sponsor-page">
 					<div className="section-head">
 						<span className="section-tag">ExeHacks admin</span>
@@ -22,6 +21,6 @@ export default function AdminPage() {
 					<OrganiserNav />
 					<AdminConsole />
 			</div>
-		</PageWindow>
+		</div>
 	)
 }

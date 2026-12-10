@@ -1,7 +1,7 @@
 /*
- * ExeHacks colour tokens. This is the only place colours are defined.
- * The desktop uses the dark terminal palette from the pre-desktop site:
- * near-black canvas, green phosphor ink, and a purple accent.
+ * ExeHacks colour and type tokens. This is the only place colours are defined.
+ * The palette is the one the site has always used: a near-black canvas,
+ * green as the main accent and purple for highlights.
  * Do not hard-code hex colours in component CSS.
  */
 
@@ -9,11 +9,8 @@
 	/* accents */
 	--green: #3dff88;
 	--green-hi: #7dffb0;
-	--green-dark: #1f9e55;
 	--purple: #e264ff;
 	--purple-hi: #f29bff;
-	--cyan: #28ecd6;
-	--warn: #f5d90a;
 	--danger: #ff8a95;
 
 	/* ink that sits on an accent fill */
@@ -21,66 +18,33 @@
 	--on-purple: #1a0614;
 
 	/* surfaces */
-	--desk: #0a0b0a;
-	--desk-line: rgba(61, 255, 136, 0.055);
-	--paper: #11160f;
+	--bg: #0a0b0a;
+	--surface: #11160f;
+	--surface-2: #161d14;
 	--field: #0c100c;
-	--raised: #161d14;
-	--bar: #172117;
-	--shade: rgba(0, 0, 0, 0.35);
-	--taskbar: rgba(10, 11, 10, 0.94);
+	/* Sponsor logos drawn for light pages sit on the pale plate, white lockups on the dark one. */
 	--plate: #eef5ee;
+	--plate-dark: #060a06;
 
 	/* ink */
+	--heading: #eef9ef;
 	--ink: #d6f7da;
 	--muted: #8cc497;
-	--label: #7dffb0;
-	--link: #3dff88;
-	--wordmark: var(--green);
-	--wordmark-shadow: var(--purple);
+	--link: var(--green);
 
-	/* rules and window edges */
-	--edge: #3dff88;
-	--line: rgba(61, 255, 136, 0.26);
-	--line-2: rgba(61, 255, 136, 0.13);
+	/* rules, tints and rings */
+	--border: rgba(61, 255, 136, 0.14);
+	--border-strong: rgba(61, 255, 136, 0.32);
 	--tint: rgba(61, 255, 136, 0.05);
-	--tint-purple: rgba(226, 100, 255, 0.12);
-
-	/* hard offset shadows and phosphor glow */
-	--drop: rgba(226, 100, 255, 0.28);
-	--drop-strong: rgba(226, 100, 255, 0.45);
-	--drop-green: rgba(61, 255, 136, 0.2);
-	--glow: rgba(61, 255, 136, 0.18);
-	--glow-strong: rgba(61, 255, 136, 0.45);
-	--glow-wash-a: rgba(61, 255, 136, 0.16);
-	--glow-wash-b: rgba(226, 100, 255, 0.17);
-	--scan: rgba(0, 0, 0, 0.16);
-	--vignette: rgba(0, 0, 0, 0.42);
-	--boot-veil: rgba(6, 10, 6, 0.9);
-
-	/* program icon: the screen stays near-black on any surface */
-	--icon-screen: #060a06;
-	--icon-ink: #06140a;
+	--tint-purple: rgba(226, 100, 255, 0.1);
+	--purple-line: rgba(226, 100, 255, 0.35);
+	--ring: rgba(61, 255, 136, 0.2);
+	--header-bg: rgba(10, 11, 10, 0.92);
 
 	--focus: var(--purple-hi);
 
-	/* type */
-	--font-display: var(--font-bricolage), system-ui, sans-serif;
-	--font-pixel: var(--font-pixelify), "Pixelify Sans", sans-serif;
-	--font-sys: var(--font-vt323), ui-monospace, monospace;
-	--font-mono: var(--font-vt323), ui-monospace, monospace;
-	--font-code: var(--font-jetbrains), ui-monospace, monospace;
-}
-
-/* Names older components still read. They point at the tokens above. */
-:root {
-	--bg: var(--desk);
-	--bg-2: var(--field);
-	--surface: var(--paper);
-	--surface-2: var(--raised);
-	--text: var(--ink);
-	--text-dim: var(--muted);
-	--text-faint: var(--muted);
-	--green-2: var(--green-hi);
-	--purple-2: var(--purple-hi);
+	/* type: Hanken Grotesk headings, IBM Plex Sans body, JetBrains Mono labels and code */
+	--font-head: var(--font-hanken), "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+	--font-body: var(--font-plex), "Helvetica Neue", Arial, sans-serif;
+	--font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }

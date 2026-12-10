@@ -1,8 +1,6 @@
-import { PageWindow } from "../../components/chrome/PageWindow"
-
 export default function intellectual() {
 	return (
-		<PageWindow title="ip.txt">
+		<div className="page">
 			<div className="legal">
 				<h1 className="h-section">Intellectual Property</h1>
 
@@ -70,6 +68,6 @@ export default function intellectual() {
 					</p>
 				</div>
 			</div>
-		</PageWindow>
+		</div>
 	)
 }

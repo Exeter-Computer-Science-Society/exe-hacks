@@ -31,19 +31,19 @@ module.exports = {
 		},
 		colors: {
 			...colors,
-			// ExeHacks retro palette. The HSW* names are kept so pages that were not
-			// part of the rebrand (feedback, conditions, past events) pick up the new
-			// look without being rewritten. New work should prefer the EXH* names.
-			EXHbg: "var(--desk)",
-			EXHsurface: "var(--paper)",
+			// ExeHacks palette, read from app/tokens.css. The HSW* names are kept so
+			// older pages (conditions, past events) pick up the theme without being
+			// rewritten. New work should prefer the EXH* names.
+			EXHbg: "var(--bg)",
+			EXHsurface: "var(--surface)",
 			EXHsurface2: "var(--field)",
 			EXHgreen: "var(--green)",
 			EXHpurple: "var(--purple)",
 			EXHtext: "var(--ink)",
-			HSWprimary: "var(--desk)",
-			HSWsecondary: "var(--paper)",
+			HSWprimary: "var(--bg)",
+			HSWsecondary: "var(--surface)",
 			HSWsecondary2: "var(--field)",
-			HSWaccent: "var(--label)",
+			HSWaccent: "var(--green)",
 			HSWtext: "var(--ink)",
 			gold: "#FFD700",
 			silver: "#C0C0C0",

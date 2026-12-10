@@ -1,6 +1,5 @@
 import Link from "next/link"
 
-import { PageWindow } from "../../components/chrome/PageWindow"
 import { CONTACT_EMAIL } from "../../config"
 
 export const metadata = {
@@ -10,7 +9,7 @@ export const metadata = {
 
 export default function ApplyThanksPage() {
 	return (
-		<PageWindow title="apply.ok">
+		<div className="page">
 			<div className="sponsor-page">
 					<div className="section-head">
 						<span className="section-tag">ExeHacks 2027 · 6–7 March · Exeter</span>
@@ -24,10 +23,10 @@ export default function ApplyThanksPage() {
 							Questions, or need to change something? Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
 						</p>
 					</div>
-					<p className="mono sponsor-page-back">
+					<p className="page-back">
 						<Link href="/">Back to ExeHacks</Link>
 					</p>
 			</div>
-		</PageWindow>
+		</div>
 	)
 }

@@ -22,14 +22,14 @@ function split(ms) {
 const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`
 
 /**
- * Terminal-style DD:HH:MM:SS clock counting down to `target` (ms since epoch).
+ * DD:HH:MM:SS clock counting down to `target` (ms since epoch), with `prompt` (default: `label`) above it.
  * Client-only: before mount it renders "--" placeholders at the same size, so nothing shifts.
  * Screen readers get a minute-level sentence instead of the ticking digits, with aria-live off
  * so it is read on demand rather than announced every second.
  * Calls onDone once when the target passes.
  */
 // dayDigits fixes the width of the days cell (use 3 for targets 100+ days away) so it never resizes.
-export function ClockCountdown({ target, label, onDone, prompt = "$ ./open --in", dayDigits = 2 }) {
+export function ClockCountdown({ target, label, onDone, prompt = label, dayDigits = 2 }) {
 	const [now, setNow] = useState(null)
 
 	useEffect(() => {

@@ -1,7 +1,6 @@
 import Link from "next/link"
 
 import { HandoverGuide } from "../../components/HandoverGuide"
-import { PageWindow } from "../../components/chrome/PageWindow"
 
 export const metadata = {
 	title: "Organiser handover: ExeHacks",
@@ -10,7 +9,7 @@ export const metadata = {
 
 export default function HandoverPage() {
 	return (
-		<PageWindow title="handover.exe">
+		<div className="page">
 			<div className="sponsor-page">
 				<div className="section-head">
 					<span className="section-tag">Hackathon Organiser</span>
@@ -18,10 +17,10 @@ export default function HandoverPage() {
 					<p className="lead">How ExeHacks works, and what the next organiser needs. Only the Hackathon Organiser can open this page.</p>
 				</div>
 				<HandoverGuide />
-				<p className="mono sponsor-page-back">
+				<p className="page-back">
 					<Link href="/admin/">Back to signups</Link>
 				</p>
 			</div>
-		</PageWindow>
+		</div>
 	)
 }

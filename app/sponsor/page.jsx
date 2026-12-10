@@ -1,39 +1,36 @@
 import Link from "next/link"
 
-import { PageWindow } from "../components/chrome/PageWindow"
-import { SponsorForm } from "../components/SponsorForm"
 import { CurrentSponsors } from "../components/CurrentSponsors"
-import { CONTACT_EMAIL } from "../config"
 
 export const metadata = {
 	title: "Sponsor ExeHacks: Exeter's student hackathon",
 	description:
-		"Sponsor ExeHacks 2027, 6 to 7 March at the Innovation Centre, Exeter. Send an enquiry.",
+		"Sponsor ExeHacks 2027, 6 to 7 March at the Innovation Centre, Exeter. Email sponsors@exehacks.excs.uk.",
 }
 
+// Kept so links that were shared to /sponsor/ still land somewhere useful.
+// The buttons on it, like every Sponsor button on the site, open an email.
 export default function SponsorPage() {
 	return (
-		<PageWindow title="sponsor.form">
-			<div className="sponsor-page">
-				<div className="section-head">
-					<span className="section-tag">Partner with us</span>
-					<h1 className="h-section">Interested in sponsoring?</h1>
-					<p className="lead">
-						ExeHacks is 6 to 7 March 2027 at the Innovation Centre, Exeter. Fill this in and it goes to{" "}
-						<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
-					</p>
-				</div>
-
-				<CurrentSponsors ctaHref="#enquiry" />
-
-				<div id="enquiry">
-					<SponsorForm />
-				</div>
-
-				<p className="mono sponsor-page-back">
-					<Link href="/#sponsors">Past sponsors and partners</Link>
+		<div className="page">
+			<div className="section-head">
+				<span className="section-tag">Partner with us</span>
+				<h1 className="h-section">Sponsor ExeHacks</h1>
+				<p className="lead">
+					ExeHacks is 6 to 7 March 2027 at the Innovation Centre, Exeter. Email us to talk about sponsoring.
 				</p>
 			</div>
-		</PageWindow>
+
+			<section className="page-section" aria-labelledby="sponsors-now">
+				<h2 id="sponsors-now" className="h-section">
+					2027 sponsors
+				</h2>
+				<CurrentSponsors />
+			</section>
+
+			<p className="page-back">
+				<Link href="/#sponsors">Past sponsors and partners</Link>
+			</p>
+		</div>
 	)
 }

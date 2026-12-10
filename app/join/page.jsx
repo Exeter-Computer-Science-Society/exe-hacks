@@ -1,6 +1,6 @@
 import Link from "next/link"
 
-import { PageWindow } from "../components/chrome/PageWindow"
+import { RegistrationButton } from "../components/RegistrationButton"
 
 export const metadata = {
 	title: "Core team applications are closed: ExeHacks 2027",
@@ -10,7 +10,7 @@ export const metadata = {
 
 export default function JoinPage() {
 	return (
-		<PageWindow title="join.closed">
+		<div className="page">
 			<div className="sponsor-page">
 					<div className="section-head">
 						<span className="section-tag">ExeHacks 2027 · 6–7 March · Exeter</span>
@@ -23,20 +23,18 @@ export default function JoinPage() {
 					<div className="sponsor-form sent" role="status">
 						<p className="mono sponsor-form-kicker">Applications are now closed</p>
 						<p>
-							If you already applied, we&apos;ll be in touch about next steps. Want to come and hack? Register your interest
-							and we&apos;ll email you when tickets open.
+							If you already applied, we&apos;ll be in touch about next steps. Want to come and hack? Registration is on
+							Luma.
 						</p>
 						<div className="sponsor-form-actions">
-							<Link href="/interested/" className="btn btn-primary">
-								Register your interest
-							</Link>
+							<RegistrationButton />
 						</div>
 					</div>
 
-					<p className="mono sponsor-page-back">
+					<p className="page-back">
 						<Link href="/">Back to ExeHacks</Link>
 					</p>
 			</div>
-		</PageWindow>
+		</div>
 	)
 }

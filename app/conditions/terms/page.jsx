@@ -1,9 +1,8 @@
-import { PageWindow } from "../../components/chrome/PageWindow"
 import { CONTACT_EMAIL } from "../../config"
 
 export default function terms() {
 	return (
-		<PageWindow title="terms.txt">
+		<div className="page">
 			<div className="legal">
 				<h1 className="h-section">Terms &amp; Conditions</h1>
 
@@ -72,6 +71,6 @@ export default function terms() {
 					</p>
 				</div>
 			</div>
-		</PageWindow>
+		</div>
 	)
 }

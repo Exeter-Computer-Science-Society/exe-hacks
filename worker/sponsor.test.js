@@ -318,7 +318,7 @@ test("admin stays behind Cloudflare Access unless loopback dev mode is on", asyn
 
 test("sponsor mail config does not commit a personal mailbox or Formspree", () => {
 	assert.equal(SPONSOR_INBOX, CONTACT_EMAIL)
-	for (const file of ["worker/sponsor.js", "migrations/0005_sponsor_enquiries.sql", "app/components/SponsorForm/index.jsx"]) {
+	for (const file of ["worker/sponsor.js", "migrations/0005_sponsor_enquiries.sql"]) {
 		assert.equal(readFileSync(join(root, file), "utf8").includes("gmail.com"), false, file)
 	}
 	const wrangler = readFileSync(join(root, "wrangler.jsonc"), "utf8")

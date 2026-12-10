@@ -1,7 +1,6 @@
 import Image from "next/image"
-import Link from "next/link"
 
-import { CONTACT_EMAIL } from "../../config"
+import { CONTACT_EMAIL, SPONSOR_MAILTO } from "../../config"
 import { SPONSORS, SPONSOR_TIERS } from "../../sponsors"
 
 function groupedSponsors() {
@@ -39,8 +38,8 @@ function SponsorLogoCard({ sponsor }) {
 	const body = (
 		<>
 			{media}
+			{/* The tier is the heading above each group, so the card leaves it out. */}
 			<span className="sponsor-logo-name">{sponsor.name}</span>
-			{sponsor.tier ? <small>{sponsor.tier}</small> : null}
 			{sponsor.note ? <span className="sponsor-logo-note">{sponsor.note}</span> : null}
 		</>
 	)
@@ -56,61 +55,50 @@ function SponsorLogoCard({ sponsor }) {
 	return <div className="sponsor-logo-card">{body}</div>
 }
 
-function SponsorCta({ ctaHref }) {
+function SponsorCta() {
 	return (
-		<div className="sponsor-empty-actions">
-			<Link className="btn btn-primary" href={ctaHref}>
-				Become a sponsor
-			</Link>
-			<a className="sponsor-empty-mail" href={`mailto:${CONTACT_EMAIL}`}>
-				{CONTACT_EMAIL}
-			</a>
+		<div className="sponsor-cta">
+			<p>Interested in sponsoring ExeHacks 2027? We would love to talk.</p>
+			<div className="actions">
+				<a className="btn btn-primary" href={SPONSOR_MAILTO}>
+					Become a sponsor
+				</a>
+				<a className="sponsor-cta-mail" href={SPONSOR_MAILTO}>
+					{CONTACT_EMAIL}
+				</a>
+			</div>
 		</div>
 	)
 }
 
-export function CurrentSponsors({ ctaHref = "/sponsor/" }) {
-	const empty = SPONSORS.length === 0
+/** This year's sponsors, grouped by tier, then the "Become a sponsor" email button. */
+export function CurrentSponsors() {
+	if (SPONSORS.length === 0) {
+		return (
+			<div className="sponsor-empty">
+				<p className="kicker">TBA</p>
+				<h3>Sponsors coming soon.</h3>
+				<p>Partners for the 6–7 March weekend will show up here as they come on board.</p>
+				<SponsorCta />
+			</div>
+		)
+	}
 
 	return (
-		<div className="sponsors-now">
-			<div className="section-head">
-				<span className="section-tag">Sponsors</span>
-				<h2 className="h-section">ExeHacks 2027 sponsors.</h2>
-				<p className="lead">
-					{empty
-						? "Partners for the 6-7 March weekend will show up here as they come on board."
-						: "The organisations backing ExeHacks 2027."}
-				</p>
+		<>
+			<div className="sponsors-by-tier">
+				{groupedSponsors().map((group) => (
+					<div key={group.tier ?? "other"} className="sponsors-tier">
+						{group.tier ? <h3 className="sponsors-tier-label">{group.tier}</h3> : null}
+						<div className="sponsors-grid">
+							{group.sponsors.map((sponsor) => (
+								<SponsorLogoCard key={sponsor.name} sponsor={sponsor} />
+							))}
+						</div>
+					</div>
+				))}
 			</div>
-
-			{empty ? (
-				<div className="sponsor-empty">
-					<p className="sponsor-empty-kicker">TBA</p>
-					<h3>Sponsors coming soon.</h3>
-					<p>Interested in sponsoring? We would love to talk.</p>
-					<SponsorCta ctaHref={ctaHref} />
-				</div>
-			) : (
-				<>
-					<div className="sponsors-by-tier">
-						{groupedSponsors().map((group) => (
-							<div key={group.tier ?? "other"} className="sponsors-tier">
-								{group.tier ? <h3 className="sponsors-tier-label">{group.tier}</h3> : null}
-								<div className="sponsors-grid">
-									{group.sponsors.map((sponsor) => (
-										<SponsorLogoCard key={sponsor.name} sponsor={sponsor} />
-									))}
-								</div>
-							</div>
-						))}
-					</div>
-					<div className="sponsor-more">
-						<p>Interested in sponsoring? We would love to talk.</p>
-						<SponsorCta ctaHref={ctaHref} />
-					</div>
-				</>
-			)}
-		</div>
+			<SponsorCta />
+		</>
 	)
 }

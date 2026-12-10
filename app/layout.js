@@ -1,20 +1,18 @@
-import { Bricolage_Grotesque, JetBrains_Mono, Pixelify_Sans, VT323 } from "next/font/google"
+import { Hanken_Grotesk, IBM_Plex_Sans, JetBrains_Mono } from "next/font/google"
 
 import "./globals.css"
 import "./tokens.css"
 import "./exehacks.css"
-import { DesktopProvider } from "./components/chrome/Desktop"
-import { Taskbar } from "./components/chrome/Taskbar"
+import { SiteFooter } from "./components/SiteFooter"
+import { SiteHeader } from "./components/SiteHeader"
 
-// The same four faces the pre-desktop site used: Bricolage for body copy,
-// Pixelify Sans for headings and the wordmark, VT323 for terminal chrome
-// (title bars, labels, the clock), JetBrains Mono for anything code-like.
-const bricolage = Bricolage_Grotesque({ subsets: ["latin"], display: "swap", variable: "--font-bricolage" })
+// Hanken Grotesk for headings, IBM Plex Sans for body copy, JetBrains Mono for
+// small labels and code. All three are variable fonts, so no weights are listed.
+const hanken = Hanken_Grotesk({ subsets: ["latin"], display: "swap", variable: "--font-hanken" })
+const plex = IBM_Plex_Sans({ subsets: ["latin"], display: "swap", variable: "--font-plex" })
 const jetbrains = JetBrains_Mono({ subsets: ["latin"], display: "swap", variable: "--font-jetbrains" })
-const pixelify = Pixelify_Sans({ subsets: ["latin"], display: "swap", variable: "--font-pixelify" })
-const vt323 = VT323({ weight: "400", subsets: ["latin"], display: "swap", variable: "--font-vt323" })
 
-const fontVars = [bricolage.variable, jetbrains.variable, pixelify.variable, vt323.variable].join(" ")
+const fontVars = [hanken.variable, plex.variable, jetbrains.variable].join(" ")
 
 const siteTitle = "ExeHacks: Exeter's student hackathon"
 const siteDescription =
@@ -59,23 +57,18 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
 	return (
-		// The inline scripts set data-js and data-boot on <html> before React hydrates.
-		<html lang="en" data-theme="dark" className={fontVars} suppressHydrationWarning>
+		// data-scroll-behavior lets Next.js turn smooth scrolling off while it changes page,
+		// so only jumps within a page (such as /#faq) glide.
+		<html lang="en" data-theme="dark" data-scroll-behavior="smooth" className={fontVars}>
 			<body>
-				{/* Marks the page as scripted before first paint. The homepage only becomes
-				    the draggable desktop when this is set, so without JavaScript it stays
-				    the plain stacked page with every window readable. */}
-				<script dangerouslySetInnerHTML={{ __html: 'document.documentElement.setAttribute("data-js","1")' }} />
 				<a className="skip" href="#content">
 					Skip to content
 				</a>
-				<DesktopProvider>
-					<div id="content">{children}</div>
-					<Taskbar />
-				</DesktopProvider>
-
-				{/* CRT scanline overlay, styled in exehacks.css */}
-				<div className="scanlines" aria-hidden="true" />
+				<SiteHeader />
+				<main id="content" className="site-main">
+					{children}
+				</main>
+				<SiteFooter />
 			</body>
 		</html>
 	)

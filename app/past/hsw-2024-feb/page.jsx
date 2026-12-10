@@ -1,7 +1,5 @@
 import Image from "next/image"
-import Link from "next/link"
 
-import { PageWindow } from "../../components/chrome/PageWindow"
 import { RegistrationButton } from "../../components/RegistrationButton"
 
 export const metadata = {
@@ -34,124 +32,74 @@ const winners = [
 
 export default function PastHackathon() {
 	return (
-		<PageWindow title="hsw-2024.txt">
-			{/* ============ HEADER ============ */}
-			<section className="band">
-				<div className="wrap">
-					<div className="section-head">
-						<span className="section-tag">Archive · February 2024</span>
-						<h1 className="h-section">Hack South West, 2024.</h1>
-						<p className="lead">
-							The February 2024 edition, back when the event still carried the old name. Attendees came from Exeter, Bristol,
-							Plymouth, Bournemouth and Cardiff.
-						</p>
+		<div className="page">
+			<div className="section-head">
+				<span className="section-tag">Archive · February 2024</span>
+				<h1 className="h-section">Hack South West, 2024</h1>
+				<p className="lead">
+					The February 2024 edition, back when the event still carried the old name. Attendees came from Exeter, Bristol,
+					Plymouth, Bournemouth and Cardiff.
+				</p>
+			</div>
+
+			<div className="stat-grid">
+				{stats.map((s) => (
+					<div className="stat" key={s.lab}>
+						<div className="num">{s.num}</div>
+						<div className="lab">{s.lab}</div>
 					</div>
+				))}
+			</div>
+			<p className="small-print stat-note">70% male, 23% female, the rest undisclosed.</p>
 
-					<div className="stat-grid">
-						{stats.map((s) => (
-							<div
-								className="stat"
-								key={s.lab}
-							>
-								<div className="num">{s.num}</div>
-								<div className="lab">{s.lab}</div>
-							</div>
-						))}
-					</div>
-
-					<p
-						className="mono"
-						style={{ color: "var(--text-faint)", marginTop: "1.2rem", fontSize: "0.9rem" }}
-					>
-						{"// 70% male, 23% female, the rest undisclosed"}
-					</p>
-				</div>
-			</section>
-
-			{/* ============ PHOTOS ============ */}
-			<section className="band band-alt">
-				<div className="wrap">
-					<div className="section-head">
-						<span className="section-tag">On the day</span>
-						<h2 className="h-section">Some photos.</h2>
-					</div>
-
-					<div className="gallery">
-						{photos.map((p) => (
-							<div
-								className="ph"
-								key={p.src}
-							>
-								<Image
-									src={p.src}
-									alt={p.alt}
-									fill
-									sizes="(max-width: 768px) 50vw, 220px"
-									style={{ objectFit: "cover" }}
-								/>
-							</div>
-						))}
-
-						<Link
-							className="ph ph-more"
-							href="https://onedrive.live.com/?authkey=%21AGQXRe896Z0mers&id=DF91CDD1C74AC0FB%2110730&cid=DF91CDD1C74AC0FB"
-							target="_blank"
-							rel="noopener"
-						>
-							<span>View more ↗</span>
-						</Link>
-					</div>
-				</div>
-			</section>
-
-			{/* ============ WINNERS ============ */}
-			<section className="band">
-				<div className="wrap">
-					<div className="section-head">
-						<span className="section-tag">Who took it</span>
-						<h2 className="h-section">Winners.</h2>
-						<p className="lead">Every podium team went home with Raspberry Pi Zeros.</p>
-					</div>
-
-					<div className="podium">
-						{winners.map((w) => (
-							<div
-								className={`pcol ${w.cls}`}
-								key={w.cls}
-							>
-								{w.cls === "first" && <span className="topline" />}
-								<div className="rank">{w.rank}</div>
-								<div className="amt">{w.team}</div>
-								<div className="perk">{w.project}</div>
-							</div>
-						))}
-					</div>
-				</div>
-			</section>
-
-			{/* ============ SPONSOR + BACK ============ */}
-			<section className="band band-alt">
-				<div className="wrap flex flex-col items-center text-center gap-6">
-					<span className="section-tag">Sponsored by</span>
-					<Link
-						href="https://excs.uk"
+			<section className="panel" aria-labelledby="photos-title">
+				<h2 id="photos-title" className="h-section">
+					Photos
+				</h2>
+				<div className="gallery">
+					{photos.map((p) => (
+						<div className="ph" key={p.src}>
+							<Image src={p.src} alt={p.alt} fill sizes="(max-width: 768px) 50vw, 220px" />
+						</div>
+					))}
+					<a
+						className="ph ph-more"
+						href="https://onedrive.live.com/?authkey=%21AGQXRe896Z0mers&id=DF91CDD1C74AC0FB%2110730&cid=DF91CDD1C74AC0FB"
 						target="_blank"
-						rel="noopener"
+						rel="noopener noreferrer"
 					>
-						<Image
-							src="/images/sponsors/excs.svg"
-							className="h-16 w-fit object-contain"
-							width={500}
-							height={500}
-							alt="Exeter Computer Science Society"
-						/>
-					</Link>
-
-					<div className="hero-cta">
-						<RegistrationButton />
-					</div>
+						<span>View more ↗</span>
+					</a>
 				</div>
 			</section>
-		</PageWindow>
+
+			<section className="panel" aria-labelledby="winners-title">
+				<h2 id="winners-title" className="h-section">
+					Winners
+				</h2>
+				<p className="lead">Every podium team went home with Raspberry Pi Zeros.</p>
+				<div className="podium">
+					{winners.map((w) => (
+						<div className={`pcol ${w.cls}`} key={w.cls}>
+							<div className="rank">{w.rank}</div>
+							<div className="amt">{w.team}</div>
+							<div className="perk">{w.project}</div>
+						</div>
+					))}
+				</div>
+			</section>
+
+			<section className="panel panel-cta" aria-labelledby="past-sponsor-title">
+				<h2 id="past-sponsor-title" className="group-label">
+					Sponsored by
+				</h2>
+				<a className="past-sponsor" href="https://excs.uk" target="_blank" rel="noopener noreferrer">
+					<Image src="/images/sponsors/excs.svg" width={500} height={500} alt="Exeter Computer Science Society" />
+				</a>
+				<div className="actions">
+					<RegistrationButton />
+				</div>
+			</section>
+		</div>
 	)
 }

@@ -54,10 +54,10 @@ Passwords are not in this repo and they are not on this page. The outgoing organ
 | Database | D1 `exehacks-interest` | Interest signups, old core-team applications, hacker applications. Binding name `DB`. The database id is in `wrangler.jsonc`. |
 | Admin | [/admin/](https://exehacks.excs.uk/admin/) | Cloudflare Access, then the Worker checks the signed-in email. |
 | This guide | [/admin/handover/](https://exehacks.excs.uk/admin/handover/) | Hackathon Organiser only. Source file `worker/handover.md`. |
-| Interest form | [/interested/](https://exehacks.excs.uk/interested/) | Open. Writes to D1. |
+| Registration | [Luma](https://luma.com/dqcb67mn) | Every Register button on the site links here. The URL is `REGISTER` in `app/config.js`. |
 | Hacker applications | [/apply/](https://exehacks.excs.uk/apply/) | Closed until `APPLICATIONS_OPEN` is `true`. |
 | Core team form | [/join/](https://exehacks.excs.uk/join/) | Closed. The Worker refuses new writes. |
-| Sponsor form | [/sponsor/](https://exehacks.excs.uk/sponsor/) | `POST /api/sponsor`, stored in D1 `sponsor_enquiries`. See Sponsors. |
+| Sponsor page | [/sponsor/](https://exehacks.excs.uk/sponsor/) | This year's sponsors and an email button. Every Sponsor button on the site opens an email to `sponsors@exehacks.excs.uk`. |
 | Devpost, LinkedIn, Instagram | Old "Hack South West" name | The public FAQ still sends people there while the rebrand settles. Get the logins in the private handover. |
 | Past files | OneDrive folder "South West Hacks" | On the outgoing organiser's OneDrive. Move it. Shared Google Drive files also sit on the team account. |
 | Planning notes | Notion | Original planning home. Get access or export it into the shared drive. |
@@ -97,7 +97,7 @@ Changing Email Routing or DNS is a production change. Do it in the EXCS Cloudfla
 Two different inboxes both matter, and they are easy to mix up:
 
 - Human sponsor replies: team Gmail, via `sponsors@`.
-- The website sponsor form posts to `POST /api/sponsor`. The row is stored in D1 first. The Worker then emails the sponsorship inbox from `sponsors@exehacks.excs.uk`, with reply-to set to the enquirer. Formspree is no longer used. Details are in the Sponsors section.
+- The website has no sponsor form. Sponsor buttons open an email to `sponsors@exehacks.excs.uk`, so enquiries arrive in the team Gmail like any other mail. Enquiries from the old form are in D1 `sponsor_enquiries`. Formspree is no longer used.
 
 ## Website, infrastructure and deploy
 
@@ -111,8 +111,8 @@ GitHub Pages is off. Ignore any old `github.io` link.
 
 | Table | What it is | How it is filled |
 | --- | --- | --- |
-| `interest` | People who asked to be emailed when applications open. Columns include name, email, university, consent, `created_at`. | `POST /api/interest` from `/interested/`. A repeated email is still a success response and does not say whether the address was already on the list. |
-| `sponsor_enquiries` | Sponsor enquiries: name, email, organisation, interest, note. | `POST /api/sponsor` from `/sponsor/` and the homepage sponsor section. See Sponsors. |
+| `interest` | People who asked to be emailed when applications open. Columns include name, email, university, consent, `created_at`. | The old `/interested/` form. It has been removed now that registration is on Luma, so no new rows arrive. |
+| `sponsor_enquiries` | Sponsor enquiries: name, email, organisation, interest, note. | The old sponsor form on `/sponsor/`. It has been removed, so no page adds rows now. |
 | `team_applications` | Core-team applications (sponsorship, logistics, marketing and social, design, tech, volunteer coordinator, welfare, finance), plus Discord, LinkedIn, and GitHub columns. | The form is closed. `POST /api/join` is refused and does not change existing rows. |
 | `hacker_applications` | One row per email for ExeHacks 2027. Status moves `pending` to `accepted`, `waitlisted`, or `rejected`, then `confirmed` or `declined`. Holds phone, dietary, and accessibility notes. | `POST /api/apply`. A second application with the same email gets a friendly refusal and is not stored twice. |
 
@@ -196,7 +196,7 @@ About thirty organisations were contacted or on the target list as of November 2
 
 2025 cash bands, from the previous event, were £100 to £499, £500 to £999, and £1,000 and above. The website's current tier labels, in `app/sponsors.js`, are `title`, `gold`, `silver`, `bronze`, and `partner`. Say which label you are selling before you send a deck, and keep the deck, the email, and the site on the same names.
 
-What a partner is offered on the public sponsor page: a named track and prize, a logo on the site and in the room, and a slot to talk to the teams (workshop, booth, or judging are optional).
+What a partner can be offered: a named track and prize, a logo on the site and in the room, and a slot to talk to the teams (workshop, booth, or judging are optional).
 
 Past sponsors still shown from Hack South West: Liminal (gold), NVIDIA (silver), Superteam Exeter (silver), Solana (bronze), Exeter CS Department (bronze), Tenzing (bronze). Past partners: Encode Club and Hackathons UK. Do not move a past logo into the 2027 list until that organisation has confirmed for this year.
 
@@ -206,7 +206,7 @@ To put a confirmed logo on the site:
 2. Append an entry to `SPONSORS` in `app/sponsors.js` with `name`, `logo`, `url`, and `tier`.
 3. Merge to `main`. No other code change is required. Do not add a logo before the partnership is confirmed.
 
-The sponsor enquiry form is on `/sponsor/` and in the homepage sponsor section. It posts to `POST /api/sponsor`. Fields are name, organisation, email, interest (`track`, `workshop`, `booth`, `judging`, or `general`), and a note. The same enquiry is stored once. A sixth new enquiry from the same email within an hour is refused. The row is kept even if the notification email fails, and it shows on `/admin/` under `sponsor_enquiries` (with an interest filter and a CSV download). You can still write to sponsors directly from the team inbox.
+Every Sponsor button on the site (homepage intro, the Sponsors section, `/sponsor/`, the footer) opens an email to `sponsors@exehacks.excs.uk` with the subject "Sponsoring ExeHacks 2027". Reply from the team inbox. The old enquiry form has been removed. Its earlier enquiries are on `/admin/` under `sponsor_enquiries` (with an interest filter and a CSV download). `POST /api/sponsor` is still in the Worker, but no page uses it.
 
 TPP have asked about a society-wide EXCS deal, not only an ExeHacks package. Do not agree that on your own. Take it to the EXCS committee first.
 
@@ -255,7 +255,7 @@ Do these in order when you take the role. Tick them off in the shared drive. Thi
 7. Get access to the EXCS Cloudflare account. Run `wrangler whoami` and confirm it is that account. If you see the other account id from `wrangler.jsonc`, sign out. Do not deploy.
 8. Add your own Access login to the Cloudflare Access policy for `exehacks.excs.uk/admin*` and `exehacks.excs.uk/api/admin*`, and to `ADMIN_EMAILS` and `ORGANISER_EMAILS` in `wrangler.jsonc`. Remove the outgoing organiser's personal Access login from the policy and from both lists. A non-empty `ORGANISER_EMAILS` replaces the whole list, so include every organiser who should keep access. Merge to `main` and wait for the deploy. Sign in at [/admin/](https://exehacks.excs.uk/admin/) and open [/admin/handover/](https://exehacks.excs.uk/admin/handover/). Confirm the tables and this page load for you, and that another admin cannot open the guide.
 9. Receive, store, and rotate the secrets the outgoing organiser still knows: `EXPORT_TOKEN`, `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD`, `CLOUDFLARE_API_TOKEN`, `SPONSOR_NOTIFY_EMAIL` if it is set, the Brevo SMTP key, and the team Gmail password you already changed. Values are handed over privately. Never commit them. `CLOUDFLARE_ACCOUNT_ID` is the EXCS account id, also a GitHub secret. Confirm it, and rotate the API token rather than the account id.
-10. Send a test sponsor enquiry from `/sponsor/`. Confirm the row is in `/admin/` under `sponsor_enquiries`, and that the notification arrives. If a send to `sponsors@exehacks.excs.uk` is rejected because that address is only an Email Routing rule, set `SPONSOR_NOTIFY_EMAIL` to the verified destination the rule already uses. Do not commit that address.
+10. Click a Sponsor button on the site and check that it opens an email to `sponsors@exehacks.excs.uk`. Send it, and confirm it lands in the team Gmail.
 11. Email Christine Kim at MLH, and Holly and Adam Drummond at Hackathons UK, with your contact details. Sign the Hackathons UK agreement by 8 January 2027. Do not announce either partnership until it is actually confirmed.
 12. Tell the EXCS committee you are the Hackathon Organiser. Take the TPP society-wide idea to them before you agree anything. Introduce yourself to the treasurer and look at the £1,800 and the Student Alumni Fund together.
 13. Confirm the overnight plan (Forum or Library, closing time, who stays) with the university and Hackathons UK. Write it into the risk assessment and the run of show.
