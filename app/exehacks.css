@@ -30,7 +30,9 @@ body {
 	min-height: 100vh;
 	display: flex;
 	flex-direction: column;
-	background: var(--bg);
+	/* The canvas colour stays on :root. A transparent body lets the cursor
+	   light (a negative layer) sit between that colour and the type. */
+	background-color: transparent;
 	color: var(--ink);
 	font-family: var(--font-body);
 	font-size: 1rem;
@@ -109,6 +111,31 @@ a:hover { color: var(--green-hi); }
 .kicker, .sponsor-form-kicker { color: var(--green); }
 
 /* ---------- header ---------- */
+/* Cursor light: a 10vh circle of the brand green, blurred by 4vh, at half
+   opacity, fixed to the viewport and kept behind the type. It fades in on
+   the first move. Touch, coarse pointers, reduced motion and forced colours
+   never see it, so it cannot blur a tap target or a high-contrast page. */
+.cursor-glow {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: -1;
+	width: 10vh;
+	height: 10vh;
+	border-radius: 50%;
+	pointer-events: none;
+	background: var(--green);
+	opacity: 0;
+	filter: blur(4vh);
+	transform: translate3d(-50vw, -50vh, 0) translate(-50%, -50%);
+	transition: opacity 180ms ease;
+}
+.cursor-glow.is-live { opacity: 0.5; }
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce), (forced-colors: active) {
+	.cursor-glow { display: none; }
+}
+
 .site-header {
 	position: sticky;
 	top: 0;
@@ -170,6 +197,8 @@ a:hover { color: var(--green-hi); }
 
 /* ---------- page column ---------- */
 .site-main {
+	position: relative;
+	z-index: 1;
 	flex: 1 0 auto;
 	width: 100%;
 	max-width: var(--page-width);
@@ -213,6 +242,10 @@ a.btn-primary, button.btn-primary {
 	background: var(--green);
 	border-color: var(--green);
 }
+/* The two big calls to action carry a still green shadow. The nav button stays flat. */
+.intro a.btn-primary, .panel-cta a.btn-primary {
+	box-shadow: 0 10px 28px -12px color-mix(in srgb, var(--green) 80%, transparent);
+}
 a.btn-primary:hover, button.btn-primary:hover {
 	color: var(--on-accent);
 	background: var(--green-hi);
@@ -241,7 +274,21 @@ button.btn:disabled, button.btn[disabled] {
 	line-height: 1.1;
 	letter-spacing: -0.02em;
 }
-.intro-title span { color: var(--green); }
+.intro-title span {
+	color: var(--green);
+	text-shadow: 0 0 22px color-mix(in srgb, var(--green) 45%, transparent);
+}
+/* A short still streak under the title. Not an animation. */
+.intro-title::after {
+	content: "";
+	display: block;
+	width: 3.25rem;
+	height: 3px;
+	margin-top: 0.85rem;
+	border-radius: 999px;
+	background: linear-gradient(90deg, var(--green), color-mix(in srgb, var(--green) 20%, transparent));
+	box-shadow: 0 0 16px color-mix(in srgb, var(--green) 50%, transparent);
+}
 .intro-lead { max-width: 44rem; font-size: 1.2rem; color: var(--muted); text-wrap: pretty; }
 .intro-lead strong { color: var(--purple-hi); }
 .intro .actions { margin-top: 1.6rem; }
@@ -252,6 +299,7 @@ button.btn:disabled, button.btn[disabled] {
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	background: var(--surface);
 	border: 1px solid var(--border);
+	border-top: 2px solid var(--green);
 	border-radius: var(--radius);
 }
 .facts > div { min-width: 0; padding: 1rem 1.25rem; border-left: 1px solid var(--border); }
@@ -332,6 +380,7 @@ h1.h-section {
 	overflow: hidden;
 	background: var(--field);
 	border: 1px solid var(--border);
+	border-top: 2px solid var(--green);
 	border-radius: var(--radius);
 }
 .photo img { object-fit: cover; }
@@ -343,6 +392,10 @@ h1.h-section {
 	align-items: center;
 	gap: 0.9rem;
 	text-align: center;
+	border-color: var(--border-strong);
+	background:
+		radial-gradient(120% 90% at 50% -30%, color-mix(in srgb, var(--green) 12%, transparent), transparent 58%),
+		var(--surface);
 }
 .panel-cta .h-section, .panel-cta .group-label { margin: 0; }
 .panel-cta .lead { margin-inline: auto; }
@@ -812,7 +865,12 @@ a.doc-card:hover { color: var(--ink); border-color: var(--green); }
 }
 
 /* ---------- footer ---------- */
-.site-footer { background: var(--surface); border-top: 1px solid var(--border); }
+.site-footer {
+	position: relative;
+	z-index: 1;
+	background: var(--surface);
+	border-top: 1px solid var(--border);
+}
 .footer-inner {
 	display: grid;
 	grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));

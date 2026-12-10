@@ -3,6 +3,7 @@ import { Hanken_Grotesk, IBM_Plex_Sans, JetBrains_Mono } from "next/font/google"
 import "./globals.css"
 import "./tokens.css"
 import "./exehacks.css"
+import { CursorGlow } from "./components/CursorGlow"
 import { SiteFooter } from "./components/SiteFooter"
 import { SiteHeader } from "./components/SiteHeader"
 
@@ -61,6 +62,7 @@ export default function RootLayout({ children }) {
 		// so only jumps within a page (such as /#faq) glide.
 		<html lang="en" data-theme="dark" data-scroll-behavior="smooth" className={fontVars}>
 			<body>
+				<CursorGlow />
 				<a className="skip" href="#content">
 					Skip to content
 				</a>
