@@ -22,7 +22,8 @@
 	--surface: #11160f;
 	--surface-2: #161d14;
 	--field: #0c100c;
-	/* Sponsor logos drawn for light pages sit on the pale plate, white lockups on the dark one. */
+	/* Pale plate for light-page embeds such as the feedback frame.
+	   White sponsor lockups use --plate-dark. Other sponsor logos sit on the card. */
 	--plate: #eef5ee;
 	--plate-dark: #060a06;
 

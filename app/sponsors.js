@@ -30,6 +30,10 @@
  * ElevenLabs is an in-kind partner (credits for every participant, plus
  * prizes). The SVG is the official white lockup from
  * https://elevenlabs.io/brand ("ElevenLabs Logo white (SVG)"), unmodified.
+ *
+ * The Hack Collective is a community partner, not a cash sponsor. The SVG is
+ * the official white lockup from
+ * https://hackcollective.uk/brand/lockup-white.svg, unmodified.
  */
 export const SPONSOR_TIERS = ["title", "gold", "silver", "bronze", "partner"]
 
@@ -43,5 +47,14 @@ export const SPONSORS = [
 		plate: "dark",
 		width: 694,
 		height: 90,
+	},
+	{
+		name: "The Hack Collective",
+		logo: "/sponsors/the-hack-collective.svg",
+		url: "https://hackcollective.uk/",
+		tier: "partner",
+		plate: "dark",
+		width: 1161,
+		height: 256,
 	},
 ]

@@ -606,7 +606,7 @@ a.sponsor-logo-card:hover { color: var(--ink); border-color: var(--green); }
 	height: 84px;
 	padding: 10px;
 	object-fit: contain;
-	background: var(--plate);
+	background: transparent;
 	border-radius: var(--radius-sm);
 }
 /* Official white lockups sit on a near-black plate. Padding is 10.3% of the
@@ -683,16 +683,15 @@ a.sponsor-card {
 	transition: border-color 0.2s ease;
 }
 a.sponsor-card:hover { color: var(--ink); border-color: var(--green); }
-/* Logos were drawn for light pages, so each one sits on a pale plate. */
+/* Past sponsor logos sit on the card. Hackathons UK is drawn in white, so it keeps the near-black plate. */
 .sponsor-card-img {
 	width: 100%;
 	height: 64px;
 	padding: 8px;
 	object-fit: contain;
-	background: var(--plate);
+	background: transparent;
 	border-radius: var(--radius-sm);
 }
-/* The one white logo needs the dark plate. */
 .sponsor-card-img[src*="hackathonsUk"] { background: var(--plate-dark); }
 .sponsor-card-name { font-size: 0.9rem; font-weight: 500; line-height: 1.3; }
 .sponsor-card-tier {
