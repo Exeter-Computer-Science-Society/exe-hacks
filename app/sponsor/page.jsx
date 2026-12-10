@@ -5,7 +5,7 @@ import { CurrentSponsors } from "../components/CurrentSponsors"
 export const metadata = {
 	title: "Sponsor ExeHacks: Exeter's student hackathon",
 	description:
-		"Sponsor ExeHacks 2027, 6 to 7 March at the Innovation Centre, Exeter. Email sponsors@exehacks.excs.uk.",
+		"Sponsor ExeHacks 2027, 6th – 7th March at the Innovation Centre, Exeter. Email sponsors@exehacks.excs.uk.",
 }
 
 // Kept so links that were shared to /sponsor/ still land somewhere useful.
@@ -17,7 +17,7 @@ export default function SponsorPage() {
 				<span className="section-tag">Partner with us</span>
 				<h1 className="h-section">Sponsor ExeHacks</h1>
 				<p className="lead">
-					ExeHacks is 6 to 7 March 2027 at the Innovation Centre, Exeter. Email us to talk about sponsoring.
+					ExeHacks is 6th – 7th March 2027 at the Innovation Centre, Exeter. Email us to talk about sponsoring.
 				</p>
 			</div>
 

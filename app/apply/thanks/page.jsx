@@ -12,7 +12,7 @@ export default function ApplyThanksPage() {
 		<div className="page">
 			<div className="sponsor-page">
 					<div className="section-head">
-						<span className="section-tag">ExeHacks 2027 · 6–7 March · Exeter</span>
+						<span className="section-tag">ExeHacks 2027 · 6th – 7th March · Exeter</span>
 						<h1 className="h-section">Application received</h1>
 						<p className="lead">Thanks for applying to ExeHacks 2027.</p>
 					</div>

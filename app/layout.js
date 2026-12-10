@@ -16,13 +16,13 @@ const fontVars = [hanken.variable, plex.variable, jetbrains.variable].join(" ")
 
 const siteTitle = "ExeHacks: Exeter's student hackathon"
 const siteDescription =
-	"ExeHacks is the University of Exeter's student hackathon, 6-7 March 2027 at the Innovation Centre, Exeter. Build something that shouldn't exist yet. Run by the Exeter Computer Science Society (EXCS). Formerly Hack South West."
+	"ExeHacks is the University of Exeter's yearly student hackathon, 6th – 7th March 2027 at the Innovation Centre, Exeter. Run by the Exeter Computer Science Society (EXCS). Formerly Hack South West."
 
 const ogImage = {
-	url: "/hero/exehacks-hero-dark-1920x1080.png",
-	width: 1920,
-	height: 1080,
-	alt: "ExeHacks 2027 setup window. 6-7 March 2027, Innovation Centre, Exeter. exehacks.excs.uk",
+	url: "/images/og/exehacks-2027.png",
+	width: 1200,
+	height: 630,
+	alt: "ExeHacks 2027. The University of Exeter's yearly student hackathon, run by the Exeter Computer Science Society. 6th – 7th March 2027, Innovation Centre. Open to everyone. exehacks.excs.uk",
 }
 
 export const metadata = {

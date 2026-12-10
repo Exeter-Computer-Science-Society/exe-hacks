@@ -13,7 +13,7 @@ export default function JoinPage() {
 		<div className="page">
 			<div className="sponsor-page">
 					<div className="section-head">
-						<span className="section-tag">ExeHacks 2027 · 6–7 March · Exeter</span>
+						<span className="section-tag">ExeHacks 2027 · 6th – 7th March · Exeter</span>
 						<h1 className="h-section">Applications are now closed</h1>
 						<p className="lead">
 							Thanks for wanting to help run ExeHacks 2027. We&apos;re no longer taking new applications for the core team.

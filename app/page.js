@@ -22,7 +22,7 @@ const QUESTIONS = [
 	{
 		id: 15,
 		question: "When and where is ExeHacks?",
-		answer: "6 to 7 March 2027 at the Innovation Centre, Exeter.",
+		answer: "6th – 7th March 2027 at the Innovation Centre, Exeter.",
 	},
 	{
 		id: 13,
@@ -32,7 +32,7 @@ const QUESTIONS = [
 	{
 		id: 4,
 		question: "Who can attend?",
-		answer: "Anyone aged 18 or over on 6 March 2027. You do not need to study computer science.",
+		answer: "Anyone aged 18 or over on 6th March 2027. You do not need to study computer science.",
 	},
 	{
 		id: 7,
@@ -196,7 +196,7 @@ export default function Home() {
 				<h2 id="register-title" className="h-section">
 					Ready to build?
 				</h2>
-				<p className="lead">6 to 7 March 2027 at the Innovation Centre, Exeter. {REGISTER.blurb}</p>
+				<p className="lead">6th – 7th March 2027 at the Innovation Centre, Exeter. {REGISTER.blurb}</p>
 				<div className="actions">
 					<RegistrationButton />
 				</div>

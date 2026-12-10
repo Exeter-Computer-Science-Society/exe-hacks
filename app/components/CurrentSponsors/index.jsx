@@ -78,7 +78,7 @@ export function CurrentSponsors() {
 			<div className="sponsor-empty">
 				<p className="kicker">TBA</p>
 				<h3>Sponsors coming soon.</h3>
-				<p>Partners for the 6–7 March weekend will show up here as they come on board.</p>
+				<p>Partners for the 6th – 7th March weekend will show up here as they come on board.</p>
 				<SponsorCta />
 			</div>
 		)

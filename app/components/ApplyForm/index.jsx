@@ -194,7 +194,7 @@ export function ApplyForm() {
 					<input id="apply-phone" type="tel" name="phone" autoComplete="tel" maxLength={30} pattern="[0-9+()\s\-]{7,30}" />
 				</label>
 				<label className="sponsor-field" htmlFor="apply-age">
-					<span>Age on 6 March 2027 (18+ only)</span>
+					<span>Age on 6th March 2027 (18+ only)</span>
 					<select id="apply-age" name="age" required defaultValue="">
 						<option value="" disabled>
 							Choose one
