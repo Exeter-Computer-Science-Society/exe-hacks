@@ -177,6 +177,7 @@ export default function Home() {
 										<Profile name="Keira Heffernan" position="Logistics Lead" course="Computer Science, 2nd year" />
 										<Profile name="Rose Burston" position="Volunteer Coordinator" course="Computer Science, 3rd year" />
 										<Profile name="Sam Carpenter" position="Treasurer" course="Computer Science, 3rd year" />
+										<Profile name="Sholto Coulter" course="Computer Science, 2nd year" />
 									</div>
 								</div>
 								<div className="team-group">
