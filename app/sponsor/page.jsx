@@ -8,7 +8,7 @@ import { CONTACT_EMAIL } from "../config"
 export const metadata = {
 	title: "Sponsor ExeHacks: Exeter's student hackathon",
 	description:
-		"Sponsor ExeHacks 2027 at the Innovation Centre, Exeter. Dates to be announced. Send an enquiry.",
+		"Sponsor ExeHacks 2027, 6 to 7 March at the Innovation Centre, Exeter. Send an enquiry.",
 }
 
 export default function SponsorPage() {
@@ -19,7 +19,7 @@ export default function SponsorPage() {
 					<span className="section-tag">Partner with us</span>
 					<h1 className="h-section">Interested in sponsoring?</h1>
 					<p className="lead">
-						ExeHacks is at the Innovation Centre, Exeter. Dates to be announced. Fill this in and it goes to{" "}
+						ExeHacks is 6 to 7 March 2027 at the Innovation Centre, Exeter. Fill this in and it goes to{" "}
 						<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
 					</p>
 				</div>

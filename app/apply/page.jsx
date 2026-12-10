@@ -6,7 +6,7 @@ import { PageWindow } from "../components/chrome/PageWindow"
 export const metadata = {
 	title: "Apply to hack: ExeHacks 2027",
 	description:
-		"Apply for a place at ExeHacks 2027 at the Innovation Centre, Exeter. Dates to be announced.",
+		"Apply for a place at ExeHacks 2027, 6 to 7 March 2027 at the Innovation Centre, Exeter.",
 }
 
 export default function ApplyPage() {
@@ -14,12 +14,12 @@ export default function ApplyPage() {
 		<PageWindow title="apply.form">
 			<div className="sponsor-page">
 					<div className="section-head">
-						<span className="section-tag">ExeHacks 2027 · Date TBD · Exeter</span>
+						<span className="section-tag">ExeHacks 2027 · 6-7 March · Exeter</span>
 						<h1 className="h-section">Apply to hack</h1>
 						<p className="lead">
-							Dates to be announced. Innovation Centre, Exeter. Run by EXCS. Formerly Hack South West.
+							6 to 7 March 2027 at the Innovation Centre, Exeter. Run by EXCS. Formerly Hack South West.
 						</p>
-						<p>Open to anyone aged 18 or over on the first day of the event. We review applications in waves and email you with a decision.</p>
+						<p>Open to anyone aged 18 or over on 6 March 2027. We review applications in waves and email you with a decision.</p>
 					</div>
 
 					<ApplyForm />

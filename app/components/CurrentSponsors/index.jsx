@@ -79,7 +79,7 @@ export function CurrentSponsors({ ctaHref = "/sponsor/" }) {
 				<h2 className="h-section">ExeHacks 2027 sponsors.</h2>
 				<p className="lead">
 					{empty
-						? "Partners will show up here as they come on board. The event date is still to be announced."
+						? "Partners for the 6-7 March weekend will show up here as they come on board."
 						: "The organisations backing ExeHacks 2027."}
 				</p>
 			</div>

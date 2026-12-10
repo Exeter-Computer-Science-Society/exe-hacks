@@ -18,10 +18,11 @@ On this page:
 
 ExeHacks 2027 is a 24 hour student hackathon run only by the Exeter Computer Science Society (EXCS). It is a national event with a general theme. Tracks can include AI, cloud, hardware, fintech, and security. It is not an AI-only event. Plan for about 150 hackers. Teams are at most 4 people. Submissions go on Devpost. The public site is [https://exehacks.excs.uk](https://exehacks.excs.uk).
 
-The dates are not published. The public site says the date is still to be announced, and the homepage has no countdown.
+The weekend is locked:
 
-- Working plan, not published: doors at the Innovation Centre, Exeter, at 09:00. Hacking starts at 11:00 UK time and ends at 17:00 the next day. Confirm the timezone once the weekend is chosen.
-- Age on the application form is 18 or over on the first day of the event. The form will not accept a younger age. The form does not name a calendar date.
+- Saturday 6 March 2027. Doors at the Innovation Centre, Exeter, at 09:00. Hacking starts at 11:00 UK time. The UK is still on GMT that weekend (British Summer Time starts on 28 March 2027), so 11:00 UK is 11:00 UTC. The taskbar countdown on the homepage counts days to 6 March.
+- Sunday 7 March 2027. The event ends at 17:00.
+- Age on the application form is 18 or over on Saturday 6 March 2027. The form will not accept a younger age.
 
 Who it is for needs a decision from you. These notes describe the audience as students and graduates within a year of graduating. The application form enforces 18+ and also offers "I'm not currently a student", and graduation years run from 2026 to 2034, so it does not enforce the one-year rule. The public FAQ says people in industry can come too. Pick one story and make the FAQ, the form, and the partner applications match.
 
@@ -34,8 +35,8 @@ Rough order of work from here:
 1. November 2026. Interest list is open. Core-team applications are closed. Hacker applications are built but still closed (see the website section). MLH and Hackathons UK applications were submitted and updated on 17 November 2026. The team Gmail was created on 20 November 2026, and Gmail "Send mail as" for `sponsors@exehacks.excs.uk` was verified the same day (see Email setup).
 2. By 8 January 2027. Sign the Hackathons UK partner agreement. Do not use their logo for 2027 before that, and not before they approve the event.
 3. Before applications open. Set `APPLICATIONS_OPEN` to `true` and deploy. The advertised opening on the site is Monday 9 November 2026 at 12:00 UK time, and that clock has passed while the flag is still `false`. Opening is a deliberate change, not something the clock does by itself.
-4. The event weekend. Dates to be announced. Do not publish a date until it is confirmed.
-5. MLH member-event applications are usually due about four months before the event. Put the deadline in the calendar as soon as you know the date. This year's application was updated in November, before the public date was taken down.
+4. Saturday 6 March 2027 to Sunday 7 March 2027. The event.
+5. MLH member-event applications are usually due about four months before the event. For a March weekend that means early November. This year's application was updated in November with the earlier February dates, so tell MLH about the move to March (see Major League Hacking). Put the deadline in the calendar for the following year as soon as you know the date.
 
 About ten people form the core organising team. You still need a rota, risk assessments, and a run of show with a name on every block.
 
@@ -171,7 +172,7 @@ Local preview is in `README.md`: `npm ci`, `npm run build`, `npm run preview` (`
 
 ### Major League Hacking
 
-MLH (Major League Hacking) member-event application: submitted, then updated on 17 November 2026 for about 150 attendees. The dates in that update are no longer published on the site. Contact: Christine Kim at MLH. Applications are usually due about four months before the event. Tell Christine when the organiser changes, and tell her when a public date is confirmed.
+MLH (Major League Hacking) member-event application: submitted, then updated on 17 November 2026 to 6 to 7 February 2027 and 150 attendees. The event has since moved to 6 to 7 March 2027, so the MLH application needs the new dates. Contact: Christine Kim at MLH. Applications are usually due about four months before the event. Tell Christine when the organiser changes.
 
 We are not an MLH event until they say so. The application form already says that. The MLH checkboxes (code of conduct, data sharing, and an optional marketing email) follow MLH's registration wording and live in `app/apply/options.js` and `app/components/ApplyForm/index.jsx`. If the partnership does not happen, do not share applicant data with MLH. The form tells applicants the same thing.
 
@@ -233,7 +234,7 @@ Expect to find, and to rewrite:
 - Risk assessments, including the overnight move.
 - Agenda and supervision schedule.
 - Rota for about ten core organisers. Cover doors, overnight, welfare, and the Sunday close. Every block needs a named person and a deputy.
-- Run of show (`RunOfShow.pdf` in the old files). Owners on each item, not only times. The working shape is doors 09:00, hacking 11:00, end 17:00 the next day. The public site does not show a countdown while the date is unannounced.
+- Run of show (`RunOfShow.pdf` in the old files). Owners on each item, not only times. The 2027 shape is doors 09:00, hacking 11:00, end 17:00 the next day.
 - Budgets.
 - 2025 pitch deck.
 
@@ -258,6 +259,6 @@ Do these in order when you take the role. Tick them off in the shared drive. Thi
 11. Email Christine Kim at MLH, and Holly and Adam Drummond at Hackathons UK, with your contact details. Sign the Hackathons UK agreement by 8 January 2027. Do not announce either partnership until it is actually confirmed.
 12. Tell the EXCS committee you are the Hackathon Organiser. Take the TPP society-wide idea to them before you agree anything. Introduce yourself to the treasurer and look at the £1,800 and the Student Alumni Fund together.
 13. Confirm the overnight plan (Forum or Library, closing time, who stays) with the university and Hackathons UK. Write it into the risk assessment and the run of show.
-14. Copy the rota, risk assessments, and run of show forward, with named owners, once the event weekend is confirmed. Share them from the team drive, not from a personal OneDrive.
+14. Copy the rota, risk assessments, and run of show forward, with named owners, for 6 to 7 March 2027. Share them from the team drive, not from a personal OneDrive.
 15. Decide the public eligibility line (18+ students and recent graduates, or the wider FAQ) and make the FAQ match the form.
 16. Before you hand the role on, update this file, move anything new into the shared drive, and rotate the secrets again.

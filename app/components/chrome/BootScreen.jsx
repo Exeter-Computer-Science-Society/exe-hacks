@@ -11,7 +11,7 @@
  * prefers-reduced-motion, the overlay stays display: none.
  */
 
-const LINES = ["booting exehacks.exe", "loading tracks...", "DATE TBD // EXETER"]
+const LINES = ["booting exehacks.exe", "loading tracks...", "6-7 MAR 2027 // EXETER"]
 
 const BOOT_SCRIPT = `(function(){try{
 var d=document.documentElement,k="exehacks-boot";

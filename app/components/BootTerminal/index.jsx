@@ -8,7 +8,7 @@ const LINES = [
 	{ t: "./register --hackathon", cmd: true },
 	{ t: "booting ExeHacks 2027 ...", arrow: true },
 	{ t: "formerly: Hack South West", ok: true },
-	{ t: "when: date TBD", ok: true },
+	{ t: "when: 6-7 March 2027", ok: true },
 	{ t: "location: Innovation Centre, Exeter", ok: true },
 	{ t: "run by: EXCS", ok: true },
 	{ t: "tracks: to be announced", ok: true },

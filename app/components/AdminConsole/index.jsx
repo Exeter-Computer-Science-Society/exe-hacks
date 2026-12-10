@@ -10,7 +10,7 @@ const FILTERS = {
 		{ key: "year", label: "Course / year", optionsKey: "years" },
 		{
 			key: "availability",
-			label: "Weekend availability",
+			label: "Available 6–7 Mar",
 			static: [
 				{ value: "yes", label: "Yes" },
 				{ value: "partly", label: "Partly" },

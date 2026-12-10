@@ -12,9 +12,9 @@ import Sponsor from "./components/General/Sponsor"
 import { Profile } from "./components/Team/Profiles"
 import { CONTACT_EMAIL, REGISTER } from "./config"
 
-const EVENT_WINDOW = "Dates to be announced"
+const EVENT_WINDOW = "6 to 7 March 2027"
 
-const TICKER = ["Date TBD", "Innovation Centre, Exeter", "Run by EXCS", "Formerly Hack South West"]
+const TICKER = ["6-7 Mar 2027", "Innovation Centre, Exeter", "Run by EXCS", "Formerly Hack South West"]
 
 const QUESTIONS = [
 	{
@@ -25,7 +25,7 @@ const QUESTIONS = [
 	{
 		id: 15,
 		question: "When and where is ExeHacks?",
-		answer: "Dates to be announced. The venue is the Innovation Centre, Exeter.",
+		answer: "6 to 7 March 2027 at the Innovation Centre, Exeter.",
 	},
 	{
 		id: 13,
@@ -35,7 +35,7 @@ const QUESTIONS = [
 	{
 		id: 4,
 		question: "Who can attend?",
-		answer: "Anyone aged 18 or over on the first day of the event. You do not need to study computer science.",
+		answer: "Anyone aged 18 or over on 6 March 2027. You do not need to study computer science.",
 	},
 	{
 		id: 7,
@@ -91,7 +91,7 @@ export default function Home() {
 									<dl className="facts">
 										<div>
 											<dt>When</dt>
-											<dd>Date TBD</dd>
+											<dd>6-7 Mar 2027</dd>
 										</div>
 										<div>
 											<dt>Where</dt>
