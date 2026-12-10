@@ -1,6 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 
+import { DaysToGo } from "./components/DaysToGo"
 import { SponsorsSection } from "./components/General/Sponsor"
 import { Question } from "./components/Question"
 import { RegistrationButton } from "./components/RegistrationButton"
@@ -67,6 +68,13 @@ const CORE_TEAM = [
 
 const ADVISORS = [{ name: "Wiktor Wiejak", position: "Advisor, creator of HackSouthWest", image: "/team/wiktor.webp" }]
 
+// The big Register button in the intro and the closing section. The arrow marks a new tab.
+const REGISTER_NOW = (
+	<>
+		Register now <span aria-hidden="true">↗</span>
+	</>
+)
+
 const ABOUT_PHOTOS = [
 	{ src: "/images/everyone.JPEG", alt: "The room during a previous hackathon" },
 	{ src: "/images/presentation.JPEG", alt: "A team presenting at a previous hackathon" },
@@ -76,18 +84,28 @@ export default function Home() {
 	return (
 		<>
 			<section className="intro" aria-labelledby="hero-title">
-				<h1 id="hero-title" className="intro-title">
-					ExeHacks <span>2027</span>
-				</h1>
-				<p className="intro-lead">
-					The University of Exeter&apos;s yearly student hackathon, run by the{" "}
-					<strong>Exeter Computer Science Society</strong>.
-				</p>
-				<div className="actions">
-					<RegistrationButton />
-					<a className="btn" href={SPONSOR_MAILTO}>
-						Sponsor ExeHacks
-					</a>
+				<div className="intro-floor" aria-hidden="true" />
+
+				<div className="intro-main">
+					<p className="intro-status">
+						<span className="intro-status-dot" aria-hidden="true" />
+						{REGISTER.status}
+						<DaysToGo className="intro-status-days" />
+					</p>
+					<h1 id="hero-title" className="intro-title">
+						ExeHacks <span className="intro-year">2027</span>
+					</h1>
+					<p className="intro-lead">
+						The University of Exeter&apos;s yearly student hackathon, run by the{" "}
+						<strong>Exeter Computer Science Society</strong>.
+					</p>
+					<RegistrationButton
+						className="btn btn-primary btn-hero"
+						label={REGISTER_NOW}
+					/>
+					<p className="intro-aside">
+						Want to sponsor? <a href={SPONSOR_MAILTO}>Email us</a>
+					</p>
 				</div>
 
 				<dl className="facts">
@@ -148,7 +166,6 @@ export default function Home() {
 				<h2 id="team-title" className="h-section">
 					Team
 				</h2>
-				<p className="lead">The students running ExeHacks 2027.</p>
 				<h3 className="group-label">Core team</h3>
 				<div className="team-grid">
 					{CORE_TEAM.map((person) => (
@@ -192,13 +209,16 @@ export default function Home() {
 				</div>
 			</section>
 
-			<section id="register" className="panel panel-cta" aria-labelledby="register-title">
+			<section id="register" className="panel panel-cta panel-launch" aria-labelledby="register-title">
 				<h2 id="register-title" className="h-section">
 					Ready to build?
 				</h2>
 				<p className="lead">6th – 7th March 2027 at the Innovation Centre, Exeter. {REGISTER.blurb}</p>
 				<div className="actions">
-					<RegistrationButton />
+					<RegistrationButton
+						className="btn btn-primary btn-hero"
+						label={REGISTER_NOW}
+					/>
 				</div>
 			</section>
 		</>

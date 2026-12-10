@@ -6,11 +6,11 @@
  * That route does not read or change existing team_applications rows.
  * GET /api/apply/status and POST /api/apply serve the hacker application (see apply.js).
  * Hacker applications stay closed unless the var APPLICATIONS_OPEN is "true".
- * POST /api/sponsor stores a sponsor enquiry in D1, then emails the sponsorship
- * inbox. A repeated identical enquiry is still 200 and is not stored twice.
- * Registration is on Luma, so there is no interest form any more. The D1 table
- * `interest` keeps the people who signed up before that. Read it on /admin, or
- * with GET /api/interest/export.csv and Authorization: Bearer $EXPORT_TOKEN.
+ * Registration is on Luma and sponsors email sponsors@exehacks.excs.uk, so the
+ * interest and sponsor forms, and their POST endpoints, are gone. Their D1 tables
+ * (`interest`, `sponsor_enquiries`) keep the earlier rows. Read them on /admin, or
+ * the interest list with GET /api/interest/export.csv and Authorization: Bearer
+ * $EXPORT_TOKEN.
  * /admin and /api/admin/* need a Cloudflare Access JWT for an ADMIN_EMAILS address.
  * /admin/handover and GET /api/admin/handover also need that address on ORGANISER_EMAILS.
  */
@@ -21,7 +21,6 @@ import { handoverHtml } from "./handover.js"
 import { authorizeOrganiser, isOrganiserEmail, localDevOrganiser } from "./organiser.js"
 import { applicationsOpen, insertApplication, validateApplication } from "./apply.js"
 import { toCsv } from "./csv.js"
-import { notifySponsor, saveSponsorEnquiry, validateSponsorEnquiry } from "./sponsor.js"
 
 const worker = {
 	async fetch(request, env) {
@@ -44,11 +43,6 @@ const worker = {
 		if (path === "/api/apply") {
 			if (request.method !== "POST") return json({ ok: false, error: "Method not allowed." }, 405)
 			return postApply(request, env)
-		}
-
-		if (path === "/api/sponsor") {
-			if (request.method !== "POST") return json({ ok: false, error: "Method not allowed." }, 405)
-			return postSponsor(request, env)
 		}
 
 		if (path === "/api/interest/export.csv") {
@@ -117,38 +111,6 @@ async function postApply(request, env) {
 		console.error("hacker application insert failed", error instanceof Error ? error.name : "error")
 		return json({ ok: false, error: "We couldn't save that. Try again in a moment." }, 500)
 	}
-	return json({ ok: true })
-}
-
-async function postSponsor(request, env) {
-	if (!sameOrigin(request)) return json({ ok: false, error: "Forbidden." }, 403)
-
-	const length = Number(request.headers.get("content-length") || 0)
-	if (length > 20_000) return json({ ok: false, error: "Check the form and try again." }, 413)
-
-	const parsed = await readBody(request)
-	if (parsed.error === "type") return json({ ok: false, error: "Check the form and try again." }, 415)
-	if (parsed.error) return json({ ok: false, error: "Check the form and try again." }, 400)
-
-	const data = parsed.data
-	if (honeypotTripped(data)) return json({ ok: true })
-
-	const result = validateSponsorEnquiry(data, { clip, clipLong, field })
-	if (!result.ok) {
-		const body = { ok: false, error: result.error }
-		if (result.field) body.field = result.field
-		return json(body, 400)
-	}
-
-	try {
-		const saved = await saveSponsorEnquiry(env.DB, result.row)
-		if (!saved.ok) return json({ ok: false, error: saved.error }, saved.status)
-		if (!saved.duplicate) await notifySponsor(env, result.row)
-	} catch (error) {
-		console.error("sponsor enquiry insert failed", error instanceof Error ? error.name : "error")
-		return json({ ok: false, error: "We couldn't save that. Try again in a moment." }, 500)
-	}
-
 	return json({ ok: true })
 }
 

@@ -41,19 +41,9 @@ A missing or wrong token gets `401`.
 
 The site has no sponsor form. Every Sponsor button (homepage intro, the Sponsors section, `/sponsor/`, the footer) opens an email to `sponsors@exehacks.excs.uk` with the subject "Sponsoring ExeHacks 2027" (`SPONSOR_MAILTO` in `app/config.js`). `/sponsor/` is kept for links that were already shared and shows this year's sponsors with the same button.
 
-The Worker still has the endpoint the old form used, `POST /api/sponsor`, but no page calls it, and its earlier enquiries stay on `/admin/`. The rest of this section describes that endpoint. Each enquiry is a row in `sponsor_enquiries` (`migrations/0005_sponsor_enquiries.sql`): name, email, organisation (`company`), interest (`track`, `workshop`, `booth`, `judging` or `general`) and the note (`message`). A hidden honeypot field (`hp_website`) returns success and stores nothing. The same email, organisation, interest and note is stored once and still returns `200`. A sixth new enquiry from the same email within an hour returns `429`.
+The old enquiry form and its endpoint (`POST /api/sponsor`, with the `SPONSOR_EMAIL` email binding) have been removed. Enquiries it collected stay in `sponsor_enquiries` (`migrations/0005_sponsor_enquiries.sql`: name, email, organisation, interest and note), on `/admin/` with an interest filter and a CSV download. `POST /api/sponsor` and `POST /api/interest` now return `404`.
 
-The Worker then emails the sponsorship inbox. `wrangler.jsonc` declares a `send_email` binding named `SPONSOR_EMAIL` with no `destination_address`. `sponsors@exehacks.excs.uk` is an Email Routing forward rule on the `exehacks.excs.uk` zone, not a verified destination address, so it cannot be fixed on the binding. The message is sent to the Worker secret `SPONSOR_NOTIFY_EMAIL` when that value is a valid address, and otherwise to `sponsors@exehacks.excs.uk`. The from address is `sponsors@exehacks.excs.uk` and the reply-to is the enquirer's email. The row is inserted first. If the send fails, the error is logged and the API still returns success.
-
-Email Routing accepts Worker sends to verified destination addresses until the zone is onboarded for Email Sending. If a send to `sponsors@exehacks.excs.uk` is rejected for that reason, set the secret to the verified destination the forward rule already uses. That address must already be verified in Email Routing. Do not commit it, and do not put a personal mailbox in the repo or in `wrangler.jsonc`.
-
-```bash
-npx wrangler secret put SPONSOR_NOTIFY_EMAIL
-```
-
-Leave the secret unset to try `sponsors@exehacks.excs.uk`. `wrangler dev` simulates the binding and writes the message to the log instead of sending it.
-
-`/admin/` lists these rows newest first, with an interest filter, behind the same Cloudflare Access check as the other tables.
+To look at these tables on `/admin/` locally:
 
 ```bash
 npx wrangler d1 migrations apply exehacks-interest --local

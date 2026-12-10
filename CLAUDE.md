@@ -105,12 +105,10 @@ is usually `npm audit fix` without `--force`, which changes only
 `hack-sw-website` there instead of Exeter Computer Science Society. Pin
 `CLOUDFLARE_ACCOUNT_ID` to the EXCS account first, or let the GitHub workflow do
 it. The workflow uses the org secrets `CLOUDFLARE_ACCOUNT_ID` and
-`CLOUDFLARE_API_TOKEN`, already scoped to this repo. Sponsor enquiries are
-stored in D1 (`POST /api/sponsor`) and emailed with the `SPONSOR_EMAIL`
-binding. `SPONSOR_NOTIFY_EMAIL` is an optional Worker secret: set it only when
-Email Routing rejects `sponsors@exehacks.excs.uk` because that address is a
-forward rule, not a verified destination. The secret must be the verified
-destination that rule forwards to, and it must not be committed.
+`CLOUDFLARE_API_TOKEN`, already scoped to this repo. The site has no forms
+for registration or sponsors: Register links to Luma, and Sponsor buttons open
+an email to `sponsors@exehacks.excs.uk`. The old interest and sponsor enquiry
+rows stay in D1 and on `/admin/`.
 
 `wrangler.jsonc` sets `main` to `worker/index.js`. The Worker runs first for
 `/api/*` and `/admin*` (`assets.run_worker_first`); every other path is still the

@@ -7,10 +7,6 @@
 #
 # Required secrets, from the EXCS account (org secrets scoped to this repo):
 #   CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN
-# Sponsor notification uses the SPONSOR_EMAIL binding in wrangler.jsonc.
-# Optional Worker secret, set on the EXCS account (not in this workflow):
-#   SPONSOR_NOTIFY_EMAIL — verified Email Routing destination, only if sends
-#   to sponsors@exehacks.excs.uk are rejected. Do not commit that address.
 name: Deploy to Cloudflare (EXCS)
 
 on:

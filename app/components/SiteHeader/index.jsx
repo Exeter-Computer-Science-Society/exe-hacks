@@ -19,13 +19,23 @@ const NAV = [
 	{ section: "faq", label: "FAQ" },
 ]
 
-/** On the homepage: the last section whose top has scrolled past 40% of the viewport. */
+/**
+ * On the homepage: the last section whose top has reached the line just under
+ * the sticky header. A nav jump lands a section exactly there (the page's
+ * scroll-padding-top), so a short section such as Tracks lights up when its
+ * link is clicked instead of handing over to the next one. At the very bottom
+ * of the page the last section on screen wins, in case it cannot scroll that far.
+ */
 function sectionInView() {
-	const line = window.innerHeight * 0.4
+	const root = document.documentElement
+	const line = (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0) + 24
+	const atBottom = window.scrollY + window.innerHeight >= root.scrollHeight - 2
 	let current = null
 	for (const { section } of NAV) {
 		const el = document.getElementById(section)
-		if (el && el.getBoundingClientRect().top <= line) current = section
+		if (!el) continue
+		const top = el.getBoundingClientRect().top
+		if (top <= line || (atBottom && top < window.innerHeight)) current = section
 	}
 	return current
 }

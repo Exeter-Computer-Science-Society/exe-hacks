@@ -15,4 +15,10 @@ export const REGISTER = {
 	href: "https://luma.com/dqcb67mn",
 	label: "Register",
 	blurb: "Grab your place on the registration page.",
+	// The status pill above the homepage title.
+	status: "Registration open",
 }
+
+// Midnight UK time on the first day (the UK is on GMT in early March). The
+// homepage counts down the days to this; the count disappears once it passes.
+export const EVENT_START = Date.UTC(2027, 2, 6)
