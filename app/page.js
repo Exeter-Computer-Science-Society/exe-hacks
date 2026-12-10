@@ -6,7 +6,7 @@ import { SponsorsSection } from "./components/General/Sponsor"
 import { Question } from "./components/Question"
 import { RegistrationButton } from "./components/RegistrationButton"
 import { Profile } from "./components/Team/Profiles"
-import { CONTACT_EMAIL, REGISTER, SPONSOR_MAILTO } from "./config"
+import { CONTACT_EMAIL, HEADLINE, REGISTER, SPONSOR_MAILTO } from "./config"
 
 const FACTS = [
 	{ label: "When", value: "6th – 7th March 2027", detail: "Saturday and Sunday" },
@@ -88,12 +88,11 @@ export default function Home() {
 
 				<div className="intro-main">
 					<p className="intro-status">
-						<span className="intro-status-dot" aria-hidden="true" />
-						{REGISTER.status}
+						<span>{REGISTER.status}</span>
 						<DaysToGo className="intro-status-days" />
 					</p>
 					<h1 id="hero-title" className="intro-title">
-						ExeHacks <span className="intro-year">2027</span>
+						<Image src={HEADLINE.src} alt={HEADLINE.alt} width={HEADLINE.width} height={HEADLINE.height} priority />
 					</h1>
 					<p className="intro-lead">
 						The University of Exeter&apos;s yearly student hackathon, run by the{" "}

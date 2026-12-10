@@ -22,3 +22,13 @@ export const REGISTER = {
 // Midnight UK time on the first day (the UK is on GMT in early March). The
 // homepage counts down the days to this; the count disappears once it passes.
 export const EVENT_START = Date.UTC(2027, 2, 6)
+
+// The ".EXEHACKS 2027" headline at the top of the homepage, drawn for dark
+// backgrounds. Width and height are the SVG's own (its viewBox, rounded), so
+// the browser knows its shape; CSS sets the width it shows at.
+export const HEADLINE = {
+	src: "/images/exehacks-2027-headline.svg",
+	alt: "ExeHacks 2027",
+	width: 1786,
+	height: 146,
+}

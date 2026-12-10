@@ -44,7 +44,6 @@
 	/* homepage intro and closing section: glows, the dot sky and the grid floor */
 	--glow-green: rgba(61, 255, 136, 0.13);
 	--glow-purple: rgba(226, 100, 255, 0.12);
-	--glow-title: rgba(61, 255, 136, 0.45);
 	--sky-dot: rgba(214, 247, 218, 0.16);
 	--grid-line: rgba(61, 255, 136, 0.26);
 	--glass: rgba(17, 22, 15, 0.78);
