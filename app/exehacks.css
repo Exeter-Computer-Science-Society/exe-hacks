@@ -620,7 +620,7 @@ h1.h-section {
 .sponsors-tier-label { margin-bottom: 0.6rem; }
 .sponsors-grid {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
 	gap: 0.75rem;
 }
 .sponsor-logo-card {
@@ -636,26 +636,14 @@ h1.h-section {
 	transition: border-color 0.2s ease;
 }
 a.sponsor-logo-card:hover { color: var(--ink); border-color: var(--green); }
-.sponsor-logo-plate { display: block; width: 100%; overflow: hidden; border-radius: var(--radius-sm); }
+.sponsor-logo { display: block; width: 100%; overflow: hidden; }
 .sponsor-logo-img {
-	width: 100%;
-	height: 84px;
-	padding: 10px;
-	object-fit: contain;
-	background: var(--plate);
-	border-radius: var(--radius-sm);
-}
-/* Official white lockups sit on a near-black plate. Padding is 10.3% of the
-   plate width, which equals the height of the 694×90 ElevenLabs lockup, the
-   clearance their brand page asks for. Do not recolour the file. */
-.sponsor-logo-plate-dark { padding: 10.3%; background: var(--plate-dark); }
-.sponsor-logo-plate-dark .sponsor-logo-img {
 	display: block;
 	width: 100%;
-	height: auto;
-	padding: 0;
+	height: 72px;
+	object-fit: contain;
+	object-position: left center;
 	background: transparent;
-	border-radius: 0;
 }
 .sponsor-logo-fallback {
 	display: grid;
@@ -719,17 +707,12 @@ a.sponsor-card {
 	transition: border-color 0.2s ease;
 }
 a.sponsor-card:hover { color: var(--ink); border-color: var(--green); }
-/* Logos were drawn for light pages, so each one sits on a pale plate. */
 .sponsor-card-img {
 	width: 100%;
-	height: 64px;
-	padding: 8px;
+	height: 56px;
 	object-fit: contain;
-	background: var(--plate);
-	border-radius: var(--radius-sm);
+	background: transparent;
 }
-/* The one white logo needs the dark plate. */
-.sponsor-card-img[src*="hackathonsUk"] { background: var(--plate-dark); }
 .sponsor-card-name { font-size: 0.9rem; font-weight: 500; line-height: 1.3; }
 .sponsor-card-tier {
 	font-family: var(--font-mono);

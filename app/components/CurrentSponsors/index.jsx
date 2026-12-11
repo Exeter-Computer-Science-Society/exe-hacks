@@ -1,7 +1,7 @@
 import Image from "next/image"
 
 import { CONTACT_EMAIL, SPONSOR_MAILTO } from "../../config"
-import { SPONSORS, SPONSOR_TIERS } from "../../sponsors"
+import { SPONSORS, SPONSOR_TIERS, TIER_LABEL } from "../../sponsors"
 
 function groupedSponsors() {
 	const known = new Map(SPONSOR_TIERS.map((tier) => [tier, []]))
@@ -13,6 +13,7 @@ function groupedSponsors() {
 	}
 	const groups = SPONSOR_TIERS.filter((tier) => known.get(tier).length).map((tier) => ({
 		tier,
+		label: tier in TIER_LABEL ? TIER_LABEL[tier] : tier,
 		sponsors: known.get(tier),
 	}))
 	if (rest.length) groups.push({ tier: null, sponsors: rest })
@@ -20,9 +21,8 @@ function groupedSponsors() {
 }
 
 function SponsorLogoCard({ sponsor }) {
-	const plateClass = sponsor.plate === "dark" ? "sponsor-logo-plate sponsor-logo-plate-dark" : "sponsor-logo-plate"
 	const media = sponsor.logo ? (
-		<span className={plateClass}>
+		<span className="sponsor-logo">
 			<Image
 				src={sponsor.logo}
 				alt=""
@@ -89,7 +89,7 @@ export function CurrentSponsors() {
 			<div className="sponsors-by-tier">
 				{groupedSponsors().map((group) => (
 					<div key={group.tier ?? "other"} className="sponsors-tier">
-						{group.tier ? <h3 className="sponsors-tier-label">{group.tier}</h3> : null}
+						{group.label ? <h3 className="sponsors-tier-label">{group.label}</h3> : null}
 						<div className="sponsors-grid">
 							{group.sponsors.map((sponsor) => (
 								<SponsorLogoCard key={sponsor.name} sponsor={sponsor} />
