@@ -1,16 +1,18 @@
 /**
  * ExeHacks Worker. Static pages are the asset bundle in ./out.
- * This script runs first for /api/* and /admin* (see wrangler.jsonc).
+ * This script runs first for /api/*, /admin* and /interested* (see wrangler.jsonc).
  *
  * Writes to /api/join are refused. Core-team applications are closed.
  * That route does not read or change existing team_applications rows.
  * GET /api/apply/status and POST /api/apply serve the hacker application (see apply.js).
  * Hacker applications stay closed unless the var APPLICATIONS_OPEN is "true".
- * Registration is on Luma and sponsors email sponsors@exehacks.excs.uk, so the
- * interest and sponsor forms, and their POST endpoints, are gone. Their D1 tables
- * (`interest`, `sponsor_enquiries`) keep the earlier rows. Read them on /admin, or
- * the interest list with GET /api/interest/export.csv and Authorization: Bearer
- * $EXPORT_TOKEN.
+ * POST /api/interest stores a pre-registration in the D1 `interest` table.
+ * A repeated email is still 200, so the response does not say whether that
+ * address was already on the list. Read the list on /admin, or download it with
+ * GET /api/interest/export.csv and Authorization: Bearer $EXPORT_TOKEN.
+ * /interested redirects to /pre-register/. Sponsors email sponsors@exehacks.excs.uk.
+ * The sponsor form and POST /api/sponsor are gone. `sponsor_enquiries` keeps
+ * the earlier rows.
  * /admin and /api/admin/* need a Cloudflare Access JWT for an ADMIN_EMAILS address.
  * /admin/handover and GET /api/admin/handover also need that address on ORGANISER_EMAILS.
  */
@@ -22,10 +24,24 @@ import { authorizeOrganiser, isOrganiserEmail, localDevOrganiser } from "./organ
 import { applicationsOpen, insertApplication, validateApplication } from "./apply.js"
 import { toCsv } from "./csv.js"
 
+const LIMITS = {
+	firstName: 80,
+	lastName: 80,
+	email: 254,
+	university: 120,
+}
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
 const worker = {
 	async fetch(request, env) {
 		const url = new URL(request.url)
 		const path = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, "") : url.pathname
+
+		if (path === "/api/interest") {
+			if (request.method !== "POST") return json({ ok: false, error: "Method not allowed." }, 405)
+			return postInterest(request, env)
+		}
 
 		if (path === "/api/join") {
 			// Core-team applications are closed. Refuse the write before the body is read.
@@ -59,6 +75,12 @@ const worker = {
 
 		if (path.startsWith("/api/")) return json({ ok: false, error: "Not found." }, 404)
 
+		// Older listings still link to /interested. The static page is a fallback
+		// when this Worker does not run first for that path.
+		if (path === "/interested" || path.startsWith("/interested/")) {
+			return Response.redirect(new URL("/pre-register/", request.url), 308)
+		}
+
 		// Before the general /admin check, so another admin gets 403 rather than the page shell.
 		if (path === "/admin/handover" || path.startsWith("/admin/handover/")) {
 			const auth = await authorizeOrganiser(request, env)
@@ -78,10 +100,60 @@ const worker = {
 
 export default worker
 
+async function postInterest(request, env) {
+	if (!sameOrigin(request)) return json({ ok: false, error: "Forbidden." }, 403)
+
+	const length = Number(request.headers.get("content-length") || 0)
+	if (length > 10_000) return json({ ok: false, error: "Check the form and try again." }, 413)
+
+	const parsed = await readBody(request)
+	if (parsed.error === "type") return json({ ok: false, error: "Check the form and try again." }, 415)
+	if (parsed.error) return json({ ok: false, error: "Check the form and try again." }, 400)
+
+	const data = parsed.data
+	if (honeypotTripped(data)) return json({ ok: true })
+
+	const firstName = clip(field(data, "firstName", "first_name"), LIMITS.firstName)
+	const lastName = clip(field(data, "lastName", "last_name"), LIMITS.lastName)
+	const email = clip(field(data, "email"), LIMITS.email)
+	const university = clip(field(data, "university"), LIMITS.university)
+
+	if (!firstName.ok || !lastName.ok || !email.ok || !university.ok) {
+		return json({ ok: false, error: "Check the form and try again." }, 400)
+	}
+	if (!firstName.value) return json({ ok: false, error: "Add your first name." }, 400)
+	if (!EMAIL.test(email.value)) return json({ ok: false, error: "Add a valid email address." }, 400)
+	if (!consentGiven(fieldRaw(data, "consent"))) {
+		return json({ ok: false, error: "Consent is required so we can email you about ExeHacks." }, 400)
+	}
+
+	try {
+		await env.DB.prepare(
+			`INSERT INTO interest (first_name, last_name, email, university, consent)
+			 VALUES (?, ?, ?, ?, 1)
+			 ON CONFLICT(email) DO NOTHING`
+		)
+			.bind(firstName.value, lastName.value || null, email.value, university.value || null)
+			.run()
+	} catch (error) {
+		console.error("interest insert failed", error instanceof Error ? error.name : "error")
+		return json({ ok: false, error: "We couldn't save that. Try again in a moment." }, 500)
+	}
+
+	return json({ ok: true })
+}
+
 async function postApply(request, env) {
 	if (!sameOrigin(request)) return json({ ok: false, error: "Forbidden." }, 403)
 	if (!applicationsOpen(env)) {
-		return json({ ok: false, closed: true, error: "Applications aren't open yet." }, 403)
+		return json(
+			{
+				ok: false,
+				closed: true,
+				error: "Applications aren't open yet. Pre-register and we'll email you when they open.",
+			},
+			403
+		)
 	}
 	const length = Number(request.headers.get("content-length") || 0)
 	if (length > 20_000) return json({ ok: false, error: "Check the form and try again." }, 413)

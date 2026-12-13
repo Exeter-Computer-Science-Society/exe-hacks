@@ -23,8 +23,8 @@ export default function JoinPage() {
 					<div className="sponsor-form sent" role="status">
 						<p className="mono sponsor-form-kicker">Applications are now closed</p>
 						<p>
-							If you already applied, we&apos;ll be in touch about next steps. Want to come and hack? Registration is on
-							Luma.
+							If you already applied, we&apos;ll be in touch about next steps. Want to come and hack? Pre-registration is
+							open, and applications open soon.
 						</p>
 						<div className="sponsor-form-actions">
 							<RegistrationButton />

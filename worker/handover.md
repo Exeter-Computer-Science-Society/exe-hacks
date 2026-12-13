@@ -54,7 +54,7 @@ Passwords are not in this repo and they are not on this page. The outgoing organ
 | Database | D1 `exehacks-interest` | Interest signups, old core-team applications, hacker applications. Binding name `DB`. The database id is in `wrangler.jsonc`. |
 | Admin | [/admin/](https://exehacks.excs.uk/admin/) | Cloudflare Access, then the Worker checks the signed-in email. |
 | This guide | [/admin/handover/](https://exehacks.excs.uk/admin/handover/) | Hackathon Organiser only. Source file `worker/handover.md`. |
-| Registration | [Luma](https://luma.com/dqcb67mn) | Every Register button on the site links here. The URL is `REGISTER` in `app/config.js`. |
+| Pre-registration | [/pre-register/](https://exehacks.excs.uk/pre-register/) | Open now. Applications are not. Every Pre-register button points here (`REGISTER` in `app/config.js`). `/interested/` redirects here. |
 | Hacker applications | [/apply/](https://exehacks.excs.uk/apply/) | Closed until `APPLICATIONS_OPEN` is `true`. |
 | Core team form | [/join/](https://exehacks.excs.uk/join/) | Closed. The Worker refuses new writes. |
 | Sponsor page | [/sponsor/](https://exehacks.excs.uk/sponsor/) | This year's sponsors and an email button. Every Sponsor button on the site opens an email to `sponsors@exehacks.excs.uk`. |
@@ -101,7 +101,7 @@ Two different inboxes both matter, and they are easy to mix up:
 
 ## Website, infrastructure and deploy
 
-The site is a Next.js static export. `npm run build` writes plain files to `out/`. There is no Next.js server. Cloudflare serves those files from the Worker `hack-sw-website`. `worker/index.js` runs first for `/api/*` and `/admin*`. Every other path is a file from `out/`.
+The site is a Next.js static export. `npm run build` writes plain files to `out/`. There is no Next.js server. Cloudflare serves those files from the Worker `hack-sw-website`. `worker/index.js` runs first for `/api/*`, `/admin*` and `/interested*`. Every other path is a file from `out/`.
 
 GitHub Pages is off. Ignore any old `github.io` link.
 
@@ -111,7 +111,7 @@ GitHub Pages is off. Ignore any old `github.io` link.
 
 | Table | What it is | How it is filled |
 | --- | --- | --- |
-| `interest` | People who asked to be emailed when applications open. Columns include name, email, university, consent, `created_at`. | The old `/interested/` form. It has been removed now that registration is on Luma, so no new rows arrive. |
+| `interest` | People who asked to be emailed when applications open. Columns include name, email, university, consent, `created_at`. | `POST /api/interest` from [/pre-register/](https://exehacks.excs.uk/pre-register/). A repeated email is accepted and is not stored twice. |
 | `sponsor_enquiries` | Sponsor enquiries: name, email, organisation, interest, note. | The old sponsor form on `/sponsor/`. It has been removed, so no page adds rows now. |
 | `team_applications` | Core-team applications (sponsorship, logistics, marketing and social, design, tech, volunteer coordinator, welfare, finance), plus Discord, LinkedIn, and GitHub columns. | The form is closed. `POST /api/join` is refused and does not change existing rows. |
 | `hacker_applications` | One row per email for ExeHacks 2027. Status moves `pending` to `accepted`, `waitlisted`, or `rejected`, then `confirmed` or `declined`. Holds phone, dietary, and accessibility notes. | `POST /api/apply`. A second application with the same email gets a friendly refusal and is not stored twice. |
@@ -120,7 +120,7 @@ Treat those tables as confidential. They are contact details and, for hackers, d
 
 Scripts can also download the interest list with `GET /api/interest/export.csv` and `Authorization: Bearer` plus the Worker secret `EXPORT_TOKEN`. The value is handed over privately. Prefer `/admin/` for a person and the bearer token for a script. Rotate `EXPORT_TOKEN` at handover.
 
-Hacker applications stay closed unless the Worker variable `APPLICATIONS_OPEN` is exactly `true`. While it is `false`, `/apply/` explains that applications are not open and `POST /api/apply` is refused. `/apply/?preview=1` shows the form for checking and still does not save anything. The allowed dropdown values live in `app/apply/options.js`, shared by the form and the Worker. To open applications: confirm the D1 migration has been applied (a merge to `main` does that), set `APPLICATIONS_OPEN` to `true` in `wrangler.jsonc`, and deploy.
+Hacker applications stay closed unless the Worker variable `APPLICATIONS_OPEN` is exactly `true`. While it is `false`, `/apply/` says pre-registration is open and applications open soon, and links to `/pre-register/`. `POST /api/apply` is refused. `/apply/?preview=1` shows the form for checking and still does not save anything. The allowed dropdown values live in `app/apply/options.js`, shared by the form and the Worker. To open applications: confirm the D1 migration has been applied (a merge to `main` does that), set `APPLICATIONS_OPEN` to `true` in `wrangler.jsonc`, and deploy. Point `REGISTER` in `app/config.js` at the application form when you do.
 
 Confirmed 2027 sponsor logos are a separate list in `app/sponsors.js`. ElevenLabs is the first, an in-kind partner (credits for every participant, plus prizes). Logos under "Past sponsors" and "Past partners" on the homepage are Hack South West history, edited in `app/components/General/Sponsor/index.jsx`.
 

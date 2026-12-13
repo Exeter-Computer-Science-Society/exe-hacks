@@ -269,7 +269,7 @@ button.btn:disabled, button.btn[disabled] {
 }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
 
-/* The big Register button on the homepage. */
+/* The big Pre-register button on the homepage. */
 a.btn.btn-hero {
 	padding: 1rem 2.1rem;
 	font-size: 1.15rem;
@@ -1016,7 +1016,7 @@ a.doc-card:hover { color: var(--ink); border-color: var(--green); }
 	.footer-brand { grid-column: 1 / -1; }
 }
 
-/* Phones and small tablets: the bar becomes two rows, the brand and Register
+/* Phones and small tablets: the bar becomes two rows, the brand and Pre-register
    on top and every section link spread across the second row. */
 @media (max-width: 768px) {
 	:root { --gutter: 1rem; scroll-padding-top: 7rem; }

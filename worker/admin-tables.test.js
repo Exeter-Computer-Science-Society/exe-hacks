@@ -55,21 +55,126 @@ function addEnquiry(sqlite, { email, interest, message, daysAgo = 0 }) {
 		.run("Ada Lovelace", email, "Analytical Engines", interest, message, `-${daysAgo} days`)
 }
 
-test("the removed interest and sponsor endpoints return 404 and store nothing", async () => {
+test("the removed sponsor endpoint returns 404 and stores nothing", async () => {
 	const { sqlite, env } = setup()
-	for (const path of ["/api/interest", "/api/sponsor"]) {
-		const response = await worker.fetch(
-			new Request(`http://example.test${path}`, {
+	const response = await worker.fetch(
+		new Request("http://example.test/api/sponsor", {
+			method: "POST",
+			headers: { origin: "http://example.test", "content-type": "application/json" },
+			body: JSON.stringify({ email: "ada@example.com" }),
+		}),
+		env
+	)
+	assert.equal(response.status, 404)
+	assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM sponsor_enquiries").get().n, 0)
+})
+
+test("/interested redirects to the pre-registration page", async () => {
+	const { env } = setup()
+	for (const path of ["/interested", "/interested/"]) {
+		const response = await worker.fetch(new Request(`http://example.test${path}`), env)
+		assert.equal(response.status, 308, path)
+		assert.equal(response.headers.get("location"), "http://example.test/pre-register/")
+	}
+})
+
+test("pre-registration is stored and included in the interest export, then a repeat is not stored twice", async () => {
+	const { sqlite, env } = setup()
+	env.EXPORT_TOKEN = "test-token"
+	const body = {
+		firstName: "Ada",
+		lastName: "Lovelace",
+		email: "Ada@Example.com",
+		university: "University of Exeter",
+		consent: true,
+		hp_website: "",
+	}
+	const response = await worker.fetch(
+		new Request("http://example.test/api/interest", {
+			method: "POST",
+			headers: { origin: "http://example.test", "content-type": "application/json" },
+			body: JSON.stringify(body),
+		}),
+		env
+	)
+	assert.equal(response.status, 200)
+	assert.deepEqual(await response.json(), { ok: true })
+
+	const row = sqlite.prepare("SELECT first_name, last_name, email, university, consent FROM interest").get()
+	assert.equal(row.first_name, "Ada")
+	assert.equal(row.last_name, "Lovelace")
+	assert.equal(row.email, "Ada@Example.com")
+	assert.equal(row.university, "University of Exeter")
+	assert.equal(row.consent, 1)
+
+	const again = await worker.fetch(
+		new Request("http://example.test/api/interest", {
+			method: "POST",
+			headers: { origin: "http://example.test", "content-type": "application/json" },
+			body: JSON.stringify({ ...body, email: "ada@example.com", firstName: "Someone" }),
+		}),
+		env
+	)
+	assert.equal(again.status, 200)
+	assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM interest").get().n, 1)
+	assert.equal(sqlite.prepare("SELECT first_name FROM interest").get().first_name, "Ada")
+
+	const denied = await worker.fetch(new Request("http://example.test/api/interest/export.csv"), env)
+	assert.equal(denied.status, 401)
+
+	const csv = await worker.fetch(
+		new Request("http://example.test/api/interest/export.csv", {
+			headers: { authorization: "Bearer test-token" },
+		}),
+		env
+	)
+	assert.equal(csv.status, 200)
+	const text = await csv.text()
+	assert.match(text, /Ada@Example.com/)
+	assert.match(text, /University of Exeter/)
+	assert.match(text, /Lovelace/)
+
+	const adminCsv = await worker.fetch(new Request("http://127.0.0.1/api/admin/tables/interest.csv"), env)
+	assert.equal(adminCsv.status, 200)
+	assert.match(await adminCsv.text(), /Ada@Example.com/)
+
+	sqlite.prepare("DELETE FROM interest WHERE email = ?").run("Ada@Example.com")
+	assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM interest").get().n, 0)
+})
+
+test("pre-registration rejects incomplete submissions and the honeypot stores nothing", async () => {
+	const { sqlite, env } = setup()
+	const post = (payload, headers = {}) =>
+		worker.fetch(
+			new Request("http://example.test/api/interest", {
 				method: "POST",
-				headers: { origin: "http://example.test", "content-type": "application/json" },
-				body: JSON.stringify({ email: "ada@example.com" }),
+				headers: { origin: "http://example.test", "content-type": "application/json", ...headers },
+				body: JSON.stringify(payload),
 			}),
 			env
 		)
-		assert.equal(response.status, 404, path)
+
+	const valid = {
+		firstName: "Grace",
+		lastName: "Hopper",
+		email: "grace@example.com",
+		university: "",
+		consent: true,
 	}
+	assert.equal((await post(valid, { origin: "https://evil.example" })).status, 403)
+	assert.equal((await post({ ...valid, firstName: "" })).status, 400)
+	assert.equal((await post({ ...valid, email: "not-an-email" })).status, 400)
+	assert.equal((await post({ ...valid, consent: false })).status, 400)
+	assert.equal((await post({ ...valid, hp_website: "https://spam.example" })).status, 200)
 	assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM interest").get().n, 0)
-	assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM sponsor_enquiries").get().n, 0)
+
+	const optional = await post({ ...valid, lastName: "", university: "" })
+	assert.equal(optional.status, 200)
+	const row = sqlite.prepare("SELECT last_name, university, consent FROM interest").get()
+	assert.equal(row.last_name, null)
+	assert.equal(row.university, null)
+	assert.equal(row.consent, 1)
+	sqlite.prepare("DELETE FROM interest").run()
 })
 
 test("admin lists earlier sponsor enquiries newest first and can filter by interest", async () => {

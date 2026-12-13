@@ -8,15 +8,16 @@ export const CONTACT_EMAIL = "sponsors@exehacks.excs.uk"
 // Every Sponsor button opens an email to CONTACT_EMAIL with this subject filled in.
 export const SPONSOR_MAILTO = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Sponsoring ExeHacks 2027")}`
 
-// Registration is on Luma. Every Register button (header, homepage intro, the
-// closing Ready to build section, footer, /join/, /apply/ while closed) opens
-// this page in a new tab. Change the URL here for a new event.
+// Pre-registration, while hacker applications are closed. Every Pre-register
+// button (header, homepage intro, the closing section, footer, /join/, and
+// /apply/ while closed) links here. /interested/ redirects to the same page.
+// Point this at the application form once APPLICATIONS_OPEN is true.
 export const REGISTER = {
-	href: "https://luma.com/dqcb67mn",
-	label: "Register",
-	blurb: "Grab your place on the registration page.",
+	href: "/pre-register/",
+	label: "Pre-register",
+	blurb: "Pre-registration is open. Applications open soon.",
 	// The status pill above the homepage title.
-	status: "Registration open",
+	status: "Pre-registration open",
 }
 
 // Midnight UK time on the first day (the UK is on GMT in early March). The
