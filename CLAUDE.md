@@ -105,13 +105,13 @@ is usually `npm audit fix` without `--force`, which changes only
 `hack-sw-website` there instead of Exeter Computer Science Society. Pin
 `CLOUDFLARE_ACCOUNT_ID` to the EXCS account first, or let the GitHub workflow do
 it. The workflow uses the org secrets `CLOUDFLARE_ACCOUNT_ID` and
-`CLOUDFLARE_API_TOKEN`, already scoped to this repo. The site has no forms
-for registration or sponsors: Register links to Luma, and Sponsor buttons open
-an email to `sponsors@exehacks.excs.uk`. The old interest and sponsor enquiry
+`CLOUDFLARE_API_TOKEN`, already scoped to this repo. Pre-registration is the form at `/pre-register/` (`POST /api/interest`, D1 table
+`interest`; `/interested/` redirects there). Sponsor buttons open
+an email to `sponsors@exehacks.excs.uk`. Older interest and sponsor enquiry
 rows stay in D1 and on `/admin/`.
 
 `wrangler.jsonc` sets `main` to `worker/index.js`. The Worker runs first for
-`/api/*` and `/admin*` (`assets.run_worker_first`); every other path is still the
+`/api/*`, `/admin*` and `/interested*` (`assets.run_worker_first`); every other path is still the
 static export in `./out`. Keep that `main` key. Without an explicit Worker entry, `wrangler deploy`
 auto-detects "Next.js", assumes a server-rendered app, and migrates the project to
 the OpenNext adapter — which then fails reading

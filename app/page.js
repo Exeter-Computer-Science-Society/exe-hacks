@@ -36,6 +36,16 @@ const QUESTIONS = [
 		answer: "Anyone aged 18 or over on 6th March 2027. You do not need to study computer science.",
 	},
 	{
+		id: 17,
+		question: "How do I sign up?",
+		answer: (
+			<>
+				Pre-registration is open, and applications open soon. <Link href="/pre-register/">Pre-register</Link> and we&apos;ll
+				email you when you can apply.
+			</>
+		),
+	},
+	{
 		id: 7,
 		question: "Do I need to be able to code?",
 		answer: "No. First-timers are welcome.",
@@ -48,7 +58,7 @@ const QUESTIONS = [
 	{
 		id: 16,
 		question: "Will there be food?",
-		answer: "Yes, we'll provide food at the venue. The registration form asks about dietary requirements, so tell us there about anything you need.",
+		answer: "Yes, we'll provide food at the venue. The application form asks about dietary requirements, so tell us there when you apply.",
 	},
 	{
 		id: 14,
@@ -67,13 +77,6 @@ const CORE_TEAM = [
 ]
 
 const ADVISORS = [{ name: "Wiktor Wiejak", position: "Advisor, creator of HackSouthWest", image: "/team/wiktor.webp" }]
-
-// The big Register button in the intro and the closing section. The arrow marks a new tab.
-const REGISTER_NOW = (
-	<>
-		Register now <span aria-hidden="true">↗</span>
-	</>
-)
 
 const ABOUT_PHOTOS = [
 	{ src: "/images/everyone.JPEG", alt: "The room during a previous hackathon" },
@@ -98,10 +101,8 @@ export default function Home() {
 						The University of Exeter&apos;s yearly student hackathon, run by the{" "}
 						<strong>Exeter Computer Science Society</strong>.
 					</p>
-					<RegistrationButton
-						className="btn btn-primary btn-hero"
-						label={REGISTER_NOW}
-					/>
+					<RegistrationButton className="btn btn-primary btn-hero" />
+					<p className="intro-aside">Applications open soon.</p>
 					<p className="intro-aside">
 						Want to sponsor? <a href={SPONSOR_MAILTO}>Email us</a>
 					</p>
@@ -214,10 +215,7 @@ export default function Home() {
 				</h2>
 				<p className="lead">6th – 7th March 2027 at the Innovation Centre, Exeter. {REGISTER.blurb}</p>
 				<div className="actions">
-					<RegistrationButton
-						className="btn btn-primary btn-hero"
-						label={REGISTER_NOW}
-					/>
+					<RegistrationButton className="btn btn-primary btn-hero" />
 				</div>
 			</section>
 		</>

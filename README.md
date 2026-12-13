@@ -2,7 +2,7 @@ This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next
 
 ## Worker and database
 
-Registration is on Luma (see "Where Register points"). The site used to have its own interest form at `/interested/`. That page and its `POST /api/interest` endpoint have been removed, but the people who signed up are still in the `interest` table of the D1 database `exehacks-interest` (`fca01d5a-1608-4881-a6a0-3a9af696b6b2`), on `/admin/` and in the export below. Enquiries from the old sponsor form are in the same database. The live site is https://exehacks.excs.uk, served by that Worker: `/api/*` and `/admin*` run Worker code, and every other path is the static export in `./out`. GitHub Pages is disabled on this repo.
+Pre-registration is open at [/pre-register/](https://exehacks.excs.uk/pre-register/) (see "Where Pre-register points"). The form posts to `POST /api/interest` and stores first name, last name, email, optional university and consent in the `interest` table of the D1 database `exehacks-interest` (`fca01d5a-1608-4881-a6a0-3a9af696b6b2`). Organisers read that table on `/admin/` or download `GET /api/interest/export.csv`. `/interested/` redirects to `/pre-register/`. Hacker applications stay closed. Enquiries from the old sponsor form are in the same database. The live site is https://exehacks.excs.uk, served by that Worker: `/api/*`, `/admin*` and `/interested*` run Worker code, and every other path is the static export in `./out`. GitHub Pages is disabled on this repo.
 
 Deploy from the **Exeter Computer Science Society** Cloudflare account. A login on the wrong Cloudflare account (id `d058c8ec4c5caeadbd55cf293f3d2d32`) would publish `hack-sw-website` there. `wrangler whoami` must show EXCS. Set `CLOUDFLARE_ACCOUNT_ID` to the EXCS account, or let the **Deploy to Cloudflare (EXCS)** GitHub Action (`.github/workflows/cloudflare.yml`) do it. That Action runs on every push to `main`, and can also be started by hand. It uses the org secrets `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. It builds the static export, applies D1 migrations to the remote database, and deploys the Worker.
 
@@ -27,7 +27,7 @@ npm run build
 npm run preview
 ```
 
-Download the old interest list with the bearer token (scripts) or from the admin page (people):
+Download the pre-registration list with the bearer token (scripts) or from the admin page (people):
 
 ```bash
 curl -fsS -H "Authorization: Bearer $EXPORT_TOKEN" \
@@ -41,7 +41,7 @@ A missing or wrong token gets `401`.
 
 The site has no sponsor form. Every Sponsor button (homepage intro, the Sponsors section, `/sponsor/`, the footer) opens an email to `sponsors@exehacks.excs.uk` with the subject "Sponsoring ExeHacks 2027" (`SPONSOR_MAILTO` in `app/config.js`). `/sponsor/` is kept for links that were already shared and shows this year's sponsors with the same button.
 
-The old enquiry form and its endpoint (`POST /api/sponsor`, with the `SPONSOR_EMAIL` email binding) have been removed. Enquiries it collected stay in `sponsor_enquiries` (`migrations/0005_sponsor_enquiries.sql`: name, email, organisation, interest and note), on `/admin/` with an interest filter and a CSV download. `POST /api/sponsor` and `POST /api/interest` now return `404`.
+The old enquiry form and its endpoint (`POST /api/sponsor`, with the `SPONSOR_EMAIL` email binding) have been removed. Enquiries it collected stay in `sponsor_enquiries` (`migrations/0005_sponsor_enquiries.sql`: name, email, organisation, interest and note), on `/admin/` with an interest filter and a CSV download. `POST /api/sponsor` returns `404`. `POST /api/interest` stores a pre-registration.
 
 To look at these tables on `/admin/` locally:
 
@@ -56,22 +56,22 @@ npx wrangler dev --var LOCAL_ADMIN:1
 
 ## Site layout
 
-Every page shares one sticky header (`app/components/SiteHeader`) and one footer (`app/components/SiteFooter`), both set in `app/layout.js`. The header holds the brand, links to the homepage sections (About, Tracks, Sponsors, Team, FAQ) and a Register button. On the homepage the link for the section in view is underlined. Below 768px the header becomes two rows: the brand and Register on top, the section links underneath.
+Every page shares one sticky header (`app/components/SiteHeader`) and one footer (`app/components/SiteFooter`), both set in `app/layout.js`. The header holds the brand, links to the homepage sections (About, Tracks, Sponsors, Team, FAQ) and a Pre-register button. On the homepage the link for the section in view is underlined. Below 768px the header becomes two rows: the brand and Pre-register on top, the section links underneath.
 
-- `app/page.js` is the homepage: a short intro with the date, venue and who can come, then one panel per section. Each panel's `id` (`about`, `tracks`, `sponsors`, `team`, `faq`, `register`) is what `/#faq`-style links jump to. To add a section to the header, add the panel here and its `id` to `NAV` in `SiteHeader`.
+- `app/page.js` is the homepage: a short intro with the date, venue and who can come, then one panel per section. Each panel's `id` (`about`, `tracks`, `sponsors`, `team`, `faq`, `register`) is what `/#faq`-style links jump to. To add a section to the header, add the panel here and its `id` to `NAV` in `SiteHeader`. The header's call to action is Pre-register.
 - Inner pages are a `<div className="page">` with a `.section-head` (eyebrow, `h1.h-section`, `.lead`) followed by their content.
 - Type: Hanken Grotesk for headings, IBM Plex Sans for body copy, JetBrains Mono for small labels, loaded with `next/font/google` in `app/layout.js`.
 - Colours live only in `app/tokens.css`. Layout and components are in `app/exehacks.css`. Tailwind and DaisyUI are still loaded, so avoid class names DaisyUI already uses (`hero`, `stack`, `card`, `footer` and the like): its rules apply to them too.
 
-## Where Register points
+## Where Pre-register points
 
-Registration is on Luma: https://luma.com/dqcb67mn. Every Register button (header, homepage intro, the closing Ready to build section, footer, `/join/`, and `/apply/` while it is closed) opens that page in a new tab. The URL and the short lines of copy beside the buttons are `REGISTER` in `app/config.js`. Change the URL there for a new event.
+Pre-registration is at `/pre-register/`. Every Pre-register button (header, homepage intro, the closing section, footer, `/join/`, and `/apply/` while it is closed) links there. The URL and the short lines of copy beside the buttons are `REGISTER` in `app/config.js`. `/interested/` redirects to `/pre-register/`. Hacker applications are not open, so these buttons do not link to Luma.
 
 ## Hacker applications (/apply)
 
 `/apply/` is the ExeHacks 2027 hacker application. It posts to `POST /api/apply`, which stores one row per email in `hacker_applications` (`migrations/0004_hacker_applications.sql`). A repeat email gets a friendly 409 and is not stored twice. New rows start with `status = 'pending'`; set `accepted`, `waitlisted`, `rejected`, `confirmed` or `declined` per acceptance wave. Allowed values for every dropdown live in `app/apply/options.js`, shared by the form and the Worker.
 
-The form is **closed by default**. `GET /api/apply/status` returns `{ open }` from the Worker var `APPLICATIONS_OPEN` (`"false"` in `wrangler.jsonc`). While closed, `/apply/` shows "Applications open Mon 9 Nov 2026" with the Register (Luma) button, and `POST /api/apply` returns 403. `/apply/?preview=1` shows the form for checking, but submissions are still refused. To open: apply the migration remotely, set `APPLICATIONS_OPEN` to `"true"`, and redeploy.
+The form is **closed by default**. `GET /api/apply/status` returns `{ open }` from the Worker var `APPLICATIONS_OPEN` (`"false"` in `wrangler.jsonc`). While closed, `/apply/` says pre-registration is open and applications open soon, and links to `/pre-register/`. `POST /api/apply` returns 403. `/apply/?preview=1` shows the form for checking, but submissions are still refused. To open: apply the migration remotely, set `APPLICATIONS_OPEN` to `"true"`, and redeploy.
 
 ```bash
 npx wrangler d1 migrations apply exehacks-interest --remote

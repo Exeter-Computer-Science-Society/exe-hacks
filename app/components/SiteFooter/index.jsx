@@ -7,7 +7,7 @@ const GROUPS = [
 	{
 		title: "Get involved",
 		links: [
-			{ href: REGISTER.href, label: REGISTER.label, external: true },
+			{ href: REGISTER.href, label: REGISTER.label },
 			{ href: SPONSOR_MAILTO, label: "Sponsor ExeHacks", plain: true },
 			{ href: "/feedback/", label: "Feedback" },
 			{ href: "/past/hsw-2024-feb/", label: "Past events" },

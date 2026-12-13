@@ -33,9 +33,10 @@
 	"assets": {
 		"directory": "./out",
 		"binding": "ASSETS",
-		// Interest API, admin API, and the admin page. Other pages stay on the asset bundle.
-		// A trailing * covers nested paths such as /api/interest/export.csv and /admin/.
-		"run_worker_first": ["/api/*", "/admin*"],
+		// Interest API, admin API, the admin page, and the /interested redirect.
+		// Other pages stay on the asset bundle. A trailing * covers nested paths
+		// such as /api/interest/export.csv, /admin/, and /interested/.
+		"run_worker_first": ["/api/*", "/admin*", "/interested*"],
 		// Next emits /sponsor/index.html (trailingSlash: true). Force the slash so
 		// /sponsor and /sponsor/ both resolve, matching the export.
 		"html_handling": "force-trailing-slash",

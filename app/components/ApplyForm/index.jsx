@@ -1,7 +1,7 @@
 "use client"
 
 import { useRouter } from "next/navigation"
-import { useCallback, useEffect, useState } from "react"
+import { useEffect, useState } from "react"
 
 import {
 	AGES,
@@ -12,15 +12,11 @@ import {
 	HEARD_FROM,
 	LEVELS_OF_STUDY,
 	MLH_LINKS,
-	OPENS_AT,
-	OPENS_LABEL,
-	OPENS_TIME_LABEL,
 	SCHOOL_SUGGESTIONS,
 	TEAM_STATUSES,
 	TSHIRT_SIZES,
 } from "../../apply/options"
 import { CONTACT_EMAIL } from "../../config"
-import { ClockCountdown } from "../ClockCountdown"
 import { RegistrationButton } from "../RegistrationButton"
 
 const DIETARY = ["Vegetarian", "Vegan", "Halal", "Kosher", "Gluten-free / Coeliac", "Dairy-free", "Nut allergy"]
@@ -43,9 +39,6 @@ export function ApplyForm() {
 	const [duplicate, setDuplicate] = useState(false)
 	const [dietary, setDietary] = useState([])
 
-	// true once the countdown has hit zero but the Worker flag has not been flipped yet.
-	const [opening, setOpening] = useState(false)
-
 	useEffect(() => {
 		let cancel = false
 		// ?preview=1 shows the form while closed so it can be checked. The Worker still refuses submissions.
@@ -59,24 +52,6 @@ export function ApplyForm() {
 			cancel = true
 		}
 	}, [])
-
-	// When the clock reaches zero, poll the Worker every 30 s until APPLICATIONS_OPEN is "true".
-	const onCountdownDone = useCallback(() => setOpening(true), [])
-	useEffect(() => {
-		if (!opening || state === "open") return undefined
-		let cancel = false
-		const check = () =>
-			fetchOpen().then((open) => {
-				if (!cancel && open) setState("open")
-			})
-		const first = setTimeout(check, 0)
-		const id = setInterval(check, 30_000)
-		return () => {
-			cancel = true
-			clearTimeout(first)
-			clearInterval(id)
-		}
-	}, [opening, state])
 
 	async function onSubmit(event) {
 		event.preventDefault()
@@ -144,22 +119,12 @@ export function ApplyForm() {
 	// While the status check is in flight, show the closed panel (the likely answer) so the page doesn't jump.
 	if (state === "loading" || (state === "closed" && !preview)) {
 		return (
-			<div className="sponsor-form sent apply-closed">
-				<p className="mono sponsor-form-kicker">
-					{opening ? "Applications are opening" : `Applications open ${OPENS_LABEL}, ${OPENS_TIME_LABEL}`}
+			<div className="sponsor-form sent apply-closed" role="status">
+				<p className="mono sponsor-form-kicker">Applications open soon</p>
+				<p>
+					Pre-registration is open. Hacker applications for ExeHacks 2027 aren&apos;t open yet. Leave your email and
+					we&apos;ll write when they do.
 				</p>
-				{opening ? (
-					<p role="status">
-						Applications are opening now. This page will switch to the form automatically, or refresh in a minute.
-					</p>
-				) : (
-					<>
-						<ClockCountdown target={OPENS_AT} label="Applications open in" onDone={onCountdownDone} />
-						<p>
-							Hacker applications for ExeHacks 2027 aren&apos;t open yet. You can register for the event on Luma now.
-						</p>
-					</>
-				)}
 				<div className="sponsor-form-actions">
 					<RegistrationButton />
 				</div>
@@ -171,7 +136,7 @@ export function ApplyForm() {
 		<form className="sponsor-form" onSubmit={onSubmit} noValidate={false}>
 			{state === "closed" && preview ? (
 				<p className="mono apply-preview" role="note">
-					Preview only. Applications open {OPENS_LABEL}; submissions are not saved yet.
+					Preview only. Applications aren&apos;t open yet, so submissions are not saved.
 				</p>
 			) : null}
 
